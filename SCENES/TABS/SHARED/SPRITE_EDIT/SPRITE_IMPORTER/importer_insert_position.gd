@@ -21,4 +21,4 @@ func update(new_value: int) -> void:
 
 
 func update_max_value() -> void:
-	max_value = sprite_edit.sprite_get_count()
+	max_value = sprite_edit.sprite_get_count() + 1

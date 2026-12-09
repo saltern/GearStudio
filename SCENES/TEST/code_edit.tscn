@@ -1,10 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://db5rbab1qdsas"]
+[gd_scene format=3 uid="uid://db5rbab1qdsas"]
 
 [ext_resource type="Script" uid="uid://c8ixuwhhsw3w3" path="res://SCENES/TEST/script_edit_code.gd" id="1_lkt25"]
 [ext_resource type="FontFile" uid="uid://dlgxqrir2wfju" path="res://FONTS/jetbrainsmono_semibold.ttf" id="1_po51v"]
 [ext_resource type="Script" uid="uid://bwaqqkmcb37ld" path="res://CLASSES/CONTROL/zoomable_preview.gd" id="2_52bim"]
 [ext_resource type="Script" uid="uid://bdjmmj6ehu14" path="res://SCENES/TEST/explanation.gd" id="2_k4stp"]
-[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/visualizer.gd" id="3_rf3ak"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="3_rf3ak"]
 [ext_resource type="Script" uid="uid://bs7gdfn4jexm0" path="res://SCENES/TEST/code_edit.gd" id="3_wh060"]
 [ext_resource type="Script" uid="uid://c78eje3ekheev" path="res://SCENES/TABS/SHARED/background_color_a.gd" id="4_rvtv6"]
 [ext_resource type="Script" uid="uid://1vrtmn5wbtle" path="res://CLASSES/CONTROL/class_cell_sprite_display.gd" id="4_vyh7o"]

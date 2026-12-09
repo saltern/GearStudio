@@ -1,7 +1,8 @@
 class_name BasicDialog extends Window
 
 
-func _ready() -> void:
+func _init() -> void:
+	hide()
 	close_requested.connect(hide)
 
 

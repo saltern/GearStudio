@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://d0on1hyt2xq0e"]
+[gd_scene format=3 uid="uid://d0on1hyt2xq0e"]
 
 [ext_resource type="Script" uid="uid://ctgq48v8mcfo3" path="res://SCENES/TABS/CHARACTER/PALETTES/palette_edit.gd" id="1_fj0lo"]
 [ext_resource type="Script" uid="uid://tkuy4dfj5cxn" path="res://SCENES/TABS/CHARACTER/PALETTES/palette_slot_name.gd" id="3_a0jyv"]
@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://x5sdd5l25sii" path="res://SCENES/TABS/CHARACTER/PALETTES/preview_sprite.gd" id="6_eajfu"]
 [ext_resource type="Script" uid="uid://bwaqqkmcb37ld" path="res://CLASSES/CONTROL/zoomable_preview.gd" id="7_d35hw"]
 [ext_resource type="Script" uid="uid://c78eje3ekheev" path="res://SCENES/TABS/SHARED/background_color_a.gd" id="7_nwdex"]
-[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/visualizer.gd" id="8_3mp4x"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="8_3mp4x"]
 [ext_resource type="Texture2D" uid="uid://dfc7v03wdioc2" path="res://GRAPHICS/CHECKERBOARD.PNG" id="8_7jrqg"]
 [ext_resource type="Script" uid="uid://440keewssy5f" path="res://SCENES/TABS/CHARACTER/PALETTES/gradient_menu.gd" id="8_8p6ps"]
 [ext_resource type="Script" uid="uid://cbpnkfyfl50pt" path="res://SCENES/TABS/CHARACTER/PALETTES/preview_sprite_index.gd" id="8_ana8q"]
@@ -39,8 +39,7 @@ shader_parameter/palette = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 shader_parameter/post_transparency = 1.0
 shader_parameter/modulate = Color(1, 1, 1, 1)
 
-[node name="PALETTE_EDIT_TITLE" type="MarginContainer" node_paths=PackedStringArray("gradient_menu")]
-anchors_preset = 15
+[node name="PALETTE_EDIT_TITLE" type="MarginContainer" unique_id=344223587 node_paths=PackedStringArray("gradient_menu")]
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -48,38 +47,38 @@ grow_vertical = 2
 script = ExtResource("1_fj0lo")
 gradient_menu = NodePath("gradient_menu")
 
-[node name="scroll" type="ScrollContainer" parent="."]
+[node name="scroll" type="ScrollContainer" parent="." unique_id=433388193]
 layout_mode = 2
 
-[node name="margin" type="MarginContainer" parent="scroll"]
+[node name="margin" type="MarginContainer" parent="scroll" unique_id=1978528208]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="content" type="VBoxContainer" parent="scroll/margin"]
+[node name="content" type="VBoxContainer" parent="scroll/margin" unique_id=450307380]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="h_sep" type="HSeparator" parent="scroll/margin/content"]
+[node name="h_sep" type="HSeparator" parent="scroll/margin/content" unique_id=1518851768]
 visible = false
 layout_mode = 2
 
-[node name="editors" type="HBoxContainer" parent="scroll/margin/content"]
+[node name="editors" type="HBoxContainer" parent="scroll/margin/content" unique_id=1192889380]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="color_grid" type="VBoxContainer" parent="scroll/margin/content/editors"]
+[node name="color_grid" type="VBoxContainer" parent="scroll/margin/content/editors" unique_id=267380210]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="palette" type="HBoxContainer" parent="scroll/margin/content/editors/color_grid"]
+[node name="palette" type="HBoxContainer" parent="scroll/margin/content/editors/color_grid" unique_id=339845337]
 custom_minimum_size = Vector2(300, 30)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 
-[node name="title" type="Label" parent="scroll/margin/content/editors/color_grid/palette"]
+[node name="title" type="Label" parent="scroll/margin/content/editors/color_grid/palette" unique_id=1858661562]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "PALETTE_EDIT_PALETTE_INDEX_TOOLTIP"
@@ -87,19 +86,19 @@ mouse_filter = 0
 text = "PALETTE_EDIT_PALETTE_INDEX"
 text_overrun_behavior = 3
 
-[node name="value" type="SpinBox" parent="scroll/margin/content/editors/color_grid/palette"]
+[node name="value" type="SpinBox" parent="scroll/margin/content/editors/color_grid/palette" unique_id=1411731996]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 0.0
 alignment = 2
 script = ExtResource("3_nhpkb")
 
-[node name="palette_slot" type="Label" parent="scroll/margin/content/editors/color_grid"]
+[node name="palette_slot" type="Label" parent="scroll/margin/content/editors/color_grid" unique_id=1350895940]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 script = ExtResource("3_a0jyv")
 
-[node name="title" type="Label" parent="scroll/margin/content/editors/color_grid"]
+[node name="title" type="Label" parent="scroll/margin/content/editors/color_grid" unique_id=1932008394]
 visible = false
 layout_mode = 2
 size_flags_vertical = 8
@@ -107,7 +106,7 @@ tooltip_text = "PALETTE_EDIT_PALETTE_VIEW_TOOLTIP"
 mouse_filter = 0
 text = "PALETTE_EDIT_PALETTE_VIEW"
 
-[node name="background" type="TextureRect" parent="scroll/margin/content/editors/color_grid"]
+[node name="background" type="TextureRect" parent="scroll/margin/content/editors/color_grid" unique_id=2009726119]
 custom_minimum_size = Vector2(273, 273)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -115,7 +114,7 @@ size_flags_vertical = 6
 texture = ExtResource("4_612b6")
 stretch_mode = 1
 
-[node name="palette" type="GridContainer" parent="scroll/margin/content/editors/color_grid/background" node_paths=PackedStringArray("preview", "color_picker")]
+[node name="palette" type="GridContainer" parent="scroll/margin/content/editors/color_grid/background" unique_id=791688727 node_paths=PackedStringArray("preview", "color_picker")]
 custom_minimum_size = Vector2(272, 272)
 layout_mode = 1
 anchors_preset = 8
@@ -137,23 +136,23 @@ script = ExtResource("5_ocm7y")
 preview = NodePath("../../../preview/borders/clipper/visualizer/sprite")
 color_picker = NodePath("../../../scroll/MarginContainer/color_edit/color_pick")
 
-[node name="reindex" type="Button" parent="scroll/margin/content/editors/color_grid"]
+[node name="reindex" type="Button" parent="scroll/margin/content/editors/color_grid" unique_id=1067683923]
 layout_mode = 2
 tooltip_text = "PALETTE_EDIT_REINDEX_TOOLTIP"
 text = "PALETTE_EDIT_REINDEX"
 script = ExtResource("5_hju2g")
 
-[node name="import_export" type="HBoxContainer" parent="scroll/margin/content/editors/color_grid"]
+[node name="import_export" type="HBoxContainer" parent="scroll/margin/content/editors/color_grid" unique_id=1489341214]
 layout_mode = 2
 
-[node name="import" type="Button" parent="scroll/margin/content/editors/color_grid/import_export"]
+[node name="import" type="Button" parent="scroll/margin/content/editors/color_grid/import_export" unique_id=2073674321]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "PALETTE_EDIT_IMPORT_TOOLTIP"
 text = "PALETTE_EDIT_IMPORT"
 text_overrun_behavior = 3
 
-[node name="export" type="Button" parent="scroll/margin/content/editors/color_grid/import_export"]
+[node name="export" type="Button" parent="scroll/margin/content/editors/color_grid/import_export" unique_id=2017310267]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -161,25 +160,25 @@ tooltip_text = "PALETTE_EDIT_EXPORT_TOOLTIP"
 text = "PALETTE_EDIT_EXPORT"
 text_overrun_behavior = 3
 
-[node name="v_sep_1" type="VSeparator" parent="scroll/margin/content/editors"]
+[node name="v_sep_1" type="VSeparator" parent="scroll/margin/content/editors" unique_id=845361600]
 layout_mode = 2
 
-[node name="scroll" type="ScrollContainer" parent="scroll/margin/content/editors"]
+[node name="scroll" type="ScrollContainer" parent="scroll/margin/content/editors" unique_id=639812923]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 vertical_scroll_mode = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="scroll/margin/content/editors/scroll"]
+[node name="MarginContainer" type="MarginContainer" parent="scroll/margin/content/editors/scroll" unique_id=138646528]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/margin_right = 0
 
-[node name="color_edit" type="VBoxContainer" parent="scroll/margin/content/editors/scroll/MarginContainer"]
+[node name="color_edit" type="VBoxContainer" parent="scroll/margin/content/editors/scroll/MarginContainer" unique_id=1769803337]
 custom_minimum_size = Vector2(264, 0)
 layout_mode = 2
 
-[node name="title" type="Label" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit"]
+[node name="title" type="Label" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit" unique_id=593527900]
 visible = false
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
@@ -188,7 +187,7 @@ mouse_filter = 0
 text = "PALETTE_EDIT_COLOR_EDITOR"
 vertical_alignment = 1
 
-[node name="by_channel" type="CheckButton" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit" node_paths=PackedStringArray("picker")]
+[node name="by_channel" type="CheckButton" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit" unique_id=380838747 node_paths=PackedStringArray("picker")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_vertical = 8
@@ -197,7 +196,7 @@ text = "PALETTE_EDIT_BY_CHANNEL"
 script = ExtResource("6_ana8q")
 picker = NodePath("../color_pick")
 
-[node name="color_pick" type="ColorPicker" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit"]
+[node name="color_pick" type="ColorPicker" parent="scroll/margin/content/editors/scroll/MarginContainer/color_edit" unique_id=1510567345]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
@@ -208,36 +207,36 @@ can_add_swatches = false
 presets_visible = false
 script = ExtResource("5_nqd2y")
 
-[node name="v_sep_2" type="VSeparator" parent="scroll/margin/content/editors"]
+[node name="v_sep_2" type="VSeparator" parent="scroll/margin/content/editors" unique_id=1942926081]
 layout_mode = 2
 
-[node name="preview" type="VBoxContainer" parent="scroll/margin/content/editors"]
+[node name="preview" type="VBoxContainer" parent="scroll/margin/content/editors" unique_id=1197529363]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="title" type="Label" parent="scroll/margin/content/editors/preview"]
+[node name="title" type="Label" parent="scroll/margin/content/editors/preview" unique_id=838283859]
 visible = false
 layout_mode = 2
 text = "PALETTE_EDIT_PREVIEW"
 
-[node name="sprite" type="HBoxContainer" parent="scroll/margin/content/editors/preview"]
+[node name="sprite" type="HBoxContainer" parent="scroll/margin/content/editors/preview" unique_id=1286293936]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
-[node name="title" type="Label" parent="scroll/margin/content/editors/preview/sprite"]
+[node name="title" type="Label" parent="scroll/margin/content/editors/preview/sprite" unique_id=1281718392]
 layout_mode = 2
 tooltip_text = "PALETTE_EDIT_SPRITE_INDEX_TOOLTIP"
 mouse_filter = 0
 text = "PALETTE_EDIT_SPRITE_INDEX"
 
-[node name="value" type="SpinBox" parent="scroll/margin/content/editors/preview/sprite"]
+[node name="value" type="SpinBox" parent="scroll/margin/content/editors/preview/sprite" unique_id=1243081328]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 alignment = 2
 script = ExtResource("8_ana8q")
 
-[node name="borders" type="PanelContainer" parent="scroll/margin/content/editors/preview"]
+[node name="borders" type="PanelContainer" parent="scroll/margin/content/editors/preview" unique_id=1130434000]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -246,16 +245,15 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_m215a")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
-[node name="clipper" type="PanelContainer" parent="scroll/margin/content/editors/preview/borders" node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="scroll/margin/content/editors/preview/borders" unique_id=2075781685]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("7_d35hw")
-visualizer = NodePath("visualizer")
 
-[node name="visualizer" type="Node2D" parent="scroll/margin/content/editors/preview/borders/clipper"]
+[node name="visualizer" type="Node2D" parent="scroll/margin/content/editors/preview/borders/clipper" unique_id=1169638058]
 script = ExtResource("8_3mp4x")
 
-[node name="background_a" type="ColorRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer"]
+[node name="background_a" type="ColorRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer" unique_id=817356788]
 texture_filter = 1
 custom_minimum_size = Vector2(3000, 3000)
 anchors_preset = 8
@@ -273,7 +271,7 @@ mouse_filter = 2
 color = Color(0.376471, 0.376471, 0.376471, 1)
 script = ExtResource("7_nwdex")
 
-[node name="background_b" type="TextureRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer/background_a"]
+[node name="background_b" type="TextureRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer/background_a" unique_id=1910863784]
 modulate = Color(0.25098, 0.25098, 0.25098, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -286,7 +284,7 @@ texture = ExtResource("8_7jrqg")
 stretch_mode = 1
 script = ExtResource("9_tj8hv")
 
-[node name="sprite" type="TextureRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer" node_paths=PackedStringArray("sprite_index")]
+[node name="sprite" type="TextureRect" parent="scroll/margin/content/editors/preview/borders/clipper/visualizer" unique_id=360739488 node_paths=PackedStringArray("sprite_index")]
 texture_filter = 1
 material = SubResource("ShaderMaterial_oa07j")
 anchors_preset = 8
@@ -299,7 +297,7 @@ grow_vertical = 2
 script = ExtResource("6_eajfu")
 sprite_index = NodePath("../../../../sprite/value")
 
-[node name="gradient_menu" type="PopupMenu" parent="." node_paths=PackedStringArray("grid")]
+[node name="gradient_menu" type="PopupMenu" parent="." unique_id=1721511915 node_paths=PackedStringArray("grid")]
 size = Vector2i(80, 56)
 prefer_native_menu = true
 item_count = 3
@@ -312,7 +310,7 @@ item_2/id = 2
 script = ExtResource("8_8p6ps")
 grid = NodePath("../scroll/margin/content/editors/color_grid/background/palette")
 
-[node name="palette_import" type="FileDialog" parent="." node_paths=PackedStringArray("summon_button")]
+[node name="palette_import" type="FileDialog" parent="." unique_id=388710234 node_paths=PackedStringArray("summon_button")]
 auto_translate_mode = 1
 title = "Open a File"
 initial_position = 2
@@ -326,7 +324,7 @@ script = ExtResource("16_llwwi")
 import_context = 1
 summon_button = NodePath("../scroll/margin/content/editors/color_grid/import_export/import")
 
-[node name="palette_export" type="FileDialog" parent="." node_paths=PackedStringArray("summon_button")]
+[node name="palette_export" type="FileDialog" parent="." unique_id=1657228677 node_paths=PackedStringArray("summon_button")]
 auto_translate_mode = 1
 initial_position = 2
 size = Vector2i(640, 480)

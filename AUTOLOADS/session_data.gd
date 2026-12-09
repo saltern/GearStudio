@@ -42,8 +42,8 @@ var this_session: Session
 
 
 func save_binary(path: String) -> void:
-	if path.is_empty() and this_session.has("path"):
-		path = this_session["path"]
+	if path.is_empty():
+		path = this_session.path
 	
 	if path.is_empty():
 		Status.call_deferred(\

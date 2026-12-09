@@ -4,6 +4,8 @@ shader_type canvas_item;
 
 uniform bool reindex = true;
 uniform bool alpha_double = true;
+uniform bool alpha_halve = false;
+uniform bool alpha_opaque = false;
 uniform int[0x400]	palette;
 
 
@@ -25,6 +27,14 @@ void fragment() {
 
 	if (alpha_double) {
 		alpha = min(alpha * 2.0, 1.0);
+	}
+	
+	else if (alpha_halve) {
+		alpha /= 2.0;
+	}
+	
+	else if (alpha_opaque) {
+		alpha = 1.0;
 	}
 
 	vec4 pal_color = vec4(

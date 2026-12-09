@@ -1,14 +1,7 @@
 extends Node
 
-# PaletteEdit
-var pal_selection: Array[bool] = []
-var pal_data: PackedByteArray = []:
-	set(value):
-		pal_data_size = value.size() / BinSprite.COLOR_SIZE
-		value.resize(BinSprite.CLUT_SIZE_8_FULL)
-		pal_data = value
-
-var pal_data_size: int = 0
+# SpriteEditor
+var sprite: BinSprite
 
 # CellEdit
 var cell: BinCell
@@ -22,6 +15,16 @@ var unknown_2: int = 0
 # ScriptEdit
 var script_action: Action
 var instruction: Instruction
+
+# PaletteEdit
+var pal_selection: Array[bool] = []
+var pal_data: PackedByteArray = []:
+	set(value):
+		pal_data_size = value.size() / BinSprite.COLOR_SIZE
+		value.resize(BinSprite.CLUT_SIZE_8_FULL)
+		pal_data = value
+
+var pal_data_size: int = 0
 
 
 func _ready() -> void:

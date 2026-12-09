@@ -4,6 +4,8 @@ shader_type canvas_item;
 #pragma disable_preprocessor
 
 uniform bool alpha_double = true;
+uniform bool alpha_halve = false;
+uniform bool alpha_opaque = false;
 uniform bool as_rgb = false;
 uniform bool reindex_pixels = false;
 uniform bool reindex_palette = false;
@@ -98,6 +100,14 @@ void fragment() {
 	
 	if (alpha_double) {
 		color.a = min(color.a * 2.0, 1.0);
+	}
+	
+	else if (alpha_halve) {
+		color.a /= 2.0;
+	}
+	
+	else if (alpha_opaque) {
+		color.a = 1.0;
 	}
 	
 	COLOR = color;

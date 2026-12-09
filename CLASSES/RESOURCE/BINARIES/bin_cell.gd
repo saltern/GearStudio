@@ -52,7 +52,7 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 	
 	for box: int in box_count:
 		var new_box: BinBoxInfo = BinBoxInfo.new()
-		new_box.deserialize(stream.get_data(BinBoxInfo.SIZE), is_big_endian)
+		new_box.deserialize(stream.get_partial_data(BinBoxInfo.SIZE)[1], is_big_endian)
 		boxes.append(new_box)
 	
 	sprite_x_offset = stream.get_16()
@@ -93,14 +93,14 @@ func rebuild_sprite(sprite: BinSprite, visual_1: bool) -> Array[CropInfo]:
 		var y_origin: int
 		
 		if region.x_offset < 0:
-			x_origin = wrap(region.x_offset, 0, sprite.width - 1)
+			x_origin = wrapi(region.x_offset, 0, sprite.width)
 		else:
-			x_origin = wrap(region.x_offset, 0, pow2_w - 1)
+			x_origin = wrapi(region.x_offset, 0, pow2_w)
 		
 		if region.y_offset < 0:
-			y_origin = wrap(region.y_offset, 0, sprite.height - 1)
+			y_origin = wrapi(region.y_offset, 0, sprite.height)
 		else:
-			y_origin = wrap(region.y_offset, 0, pow2_h - 1)
+			y_origin = wrapi(region.y_offset, 0, pow2_h)
 		
 		# Allocate target pixel vector
 		var pixel_vec: PackedByteArray = []
@@ -110,8 +110,8 @@ func rebuild_sprite(sprite: BinSprite, visual_1: bool) -> Array[CropInfo]:
 		# Copy
 		for row: int in region.height:
 			for col: int in region.width:
-				var source_x: int = wrap(x_origin + col, 0, pow2_w - 1)
-				var source_y: int = wrap(y_origin + row, 0, pow2_h - 1)
+				var source_x: int = wrapi(x_origin + col, 0, pow2_w)
+				var source_y: int = wrapi(y_origin + row, 0, pow2_h)
 				
 				if visual_1 && region.type == BinBoxInfo.Type.REGION_FRONT:
 					source_y += region.height - row * 2
@@ -130,6 +130,7 @@ func rebuild_sprite(sprite: BinSprite, visual_1: bool) -> Array[CropInfo]:
 		var this_crop: CropInfo = CropInfo.new()
 		this_crop.x = region.x_offset + region.crop_x_offset * 8
 		this_crop.y = region.y_offset + region.crop_y_offset * 8
+		this_crop.image = image
 		this_crop.texture = texture
 		results.append(this_crop)
 	

@@ -40,7 +40,7 @@
 [ext_resource type="Script" uid="uid://c8a1w76vql5xm" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_IMPORTER/importer_halve_alpha.gd" id="33_lxtrp"]
 [ext_resource type="Script" uid="uid://0el54sl6wc13" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_IMPORTER/importer_flip_h.gd" id="34_82qre"]
 [ext_resource type="Script" uid="uid://bwaqqkmcb37ld" path="res://CLASSES/CONTROL/zoomable_preview.gd" id="35_8a50l"]
-[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/visualizer.gd" id="35_m8wg2"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="35_m8wg2"]
 [ext_resource type="Script" uid="uid://wwdbhi4lc0a3" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_IMPORTER/importer_flip_v.gd" id="35_my7nx"]
 [ext_resource type="Script" uid="uid://dmvpsgfmt3wwm" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_IMPORTER/importer_as_rgb.gd" id="36_i6rxh"]
 [ext_resource type="Script" uid="uid://l3t5sbw3ifle" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_IMPORTER/importer_reindex.gd" id="37_ok3ax"]
@@ -62,10 +62,10 @@
 [ext_resource type="Script" uid="uid://lkslufkq0rwm" path="res://SCENES/TABS/CHARACTER/PALETTES/palette_color_picker.gd" id="52_wfq3j"]
 [ext_resource type="Script" uid="uid://d0dma0ads2k3w" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_sprite_index.gd" id="54_kmxcs"]
 [ext_resource type="Script" uid="uid://buh18xtvxoqc3" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_preview.gd" id="55_oqxu8"]
-[ext_resource type="Script" uid="uid://npvhijlugl5n" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_confirm_window.gd" id="59_nsx52"]
+[ext_resource type="Script" uid="uid://npvhijlugl5n" path="res://SCENES/TABS/SPRITE_EDITOR/DELETER/delete_confirm_window.gd" id="59_nsx52"]
 [ext_resource type="Script" uid="uid://bxja8douxiocu" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/palette_export_window.gd" id="61_dcgxr"]
 [ext_resource type="Material" uid="uid://cc2c834tdtbf7" path="res://MATERIALS/mat_delete_preview.tres" id="61_n3lvp"]
-[ext_resource type="Script" uid="uid://kyig6x6nchhq" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_count_info.gd" id="62_jdt6m"]
+[ext_resource type="Script" uid="uid://kyig6x6nchhq" path="res://SCENES/TABS/SPRITE_EDITOR/DELETER/delete_count_info.gd" id="62_jdt6m"]
 [ext_resource type="Script" uid="uid://bndmbci8s0p7p" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_redirect_cells.gd" id="62_u8u8s"]
 [ext_resource type="Script" uid="uid://djjtxxhtt80c4" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/SPRITE_DELETE/delete_cannot_delete.gd" id="64_vgp6d"]
 [ext_resource type="Script" uid="uid://1g2lar48gvjx" path="res://SCENES/TABS/SHARED/palette_import_window.gd" id="67_vriyv"]
@@ -95,6 +95,8 @@ border_width_bottom = 1
 resource_local_to_scene = true
 shader = ExtResource("18_sifk5")
 shader_parameter/alpha_double = true
+shader_parameter/alpha_halve = false
+shader_parameter/alpha_opaque = false
 shader_parameter/as_rgb = false
 shader_parameter/reindex_pixels = false
 shader_parameter/reindex_palette = false
@@ -424,11 +426,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeqgc")
 
-[node name="clipper" type="PanelContainer" parent="content/visualizer/borders" unique_id=1941364729 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="content/visualizer/borders" unique_id=1941364729]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("35_8a50l")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="content/visualizer/borders/clipper" unique_id=1759510881]
 position = Vector2(471, 337)
@@ -790,11 +791,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeqgc")
 
-[node name="clipper" type="PanelContainer" parent="sprite_import/margin/content/preview/borders" unique_id=704545522 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="sprite_import/margin/content/preview/borders" unique_id=704545522]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("35_8a50l")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="sprite_import/margin/content/preview/borders/clipper" unique_id=833092137]
 script = ExtResource("35_m8wg2")
@@ -1223,11 +1223,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeqgc")
 
-[node name="clipper" type="PanelContainer" parent="sprite_export/margin/content/preview/borders" unique_id=1173864966 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="sprite_export/margin/content/preview/borders" unique_id=1173864966]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("35_8a50l")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="sprite_export/margin/content/preview/borders/clipper" unique_id=1172977257]
 position = Vector2(301, 279)
@@ -1451,11 +1450,10 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeqgc")
 
-[node name="clipper" type="PanelContainer" parent="sprite_delete/margin/content/preview/borders" unique_id=1509387116 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="sprite_delete/margin/content/preview/borders" unique_id=1509387116]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("35_8a50l")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="sprite_delete/margin/content/preview/borders/clipper" unique_id=1187120140]
 script = ExtResource("35_m8wg2")
@@ -1504,7 +1502,7 @@ grow_vertical = 2
 script = ExtResource("55_oqxu8")
 sprite_index = NodePath("../../../../sprite_index/value")
 
-[node name="delete_confirm" type="ConfirmationDialog" parent="sprite_delete" unique_id=280996586 node_paths=PackedStringArray("delete_from", "delete_to", "summon_button", "cannot_delete")]
+[node name="delete_confirm" type="ConfirmationDialog" parent="sprite_delete" unique_id=280996586 node_paths=PackedStringArray("summon_button", "cannot_delete")]
 title = "DIALOG_CONFIRM_ACTION"
 initial_position = 2
 size = Vector2i(676, 100)
@@ -1513,8 +1511,6 @@ ok_button_text = "SPRITE_EDIT_DELETE_CONFIRM_DELETE_BUTTON"
 dialog_text = "SPRITE_EDIT_DELETE_CONFIRM_TEXT"
 cancel_button_text = "SPRITE_EDIT_DELETE_CONFIRM_CANCEL_BUTTON"
 script = ExtResource("59_nsx52")
-delete_from = NodePath("../margin/content/config/range/from/value")
-delete_to = NodePath("../margin/content/config/range/to/value")
 summon_button = NodePath("../margin/content/config/delete")
 cannot_delete = NodePath("../cannot_delete")
 
@@ -1829,11 +1825,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_eeqgc")
 
-[node name="clipper" type="PanelContainer" parent="palette_batch_replace/margin/content/preview/borders" unique_id=1680641374 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="palette_batch_replace/margin/content/preview/borders" unique_id=1680641374]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("35_8a50l")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="palette_batch_replace/margin/content/preview/borders/clipper" unique_id=948741159]
 script = ExtResource("35_m8wg2")

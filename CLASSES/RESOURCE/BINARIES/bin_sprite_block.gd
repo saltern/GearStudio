@@ -1,6 +1,7 @@
 class_name BinSpriteBlock extends BinObject
 
 signal sprite_deserialized
+signal sprite_array_changed
 
 @export var sprites: Array[BinSprite]
 @export var single_mode: bool = false
@@ -73,7 +74,7 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 	
 	WorkerThreadPool.add_group_task(
 		deserialize_thread.bind(slices, is_big_endian), deserialize_count,
-		-1, true
+		Settings.threads_max, Settings.threads_high_priority
 	)
 
 
@@ -117,6 +118,11 @@ func get_sprite(index: int) -> BinSprite:
 		return null
 	
 	return sprites[index]
+
+
+func set_sprite_array(array: Array[BinSprite]) -> void:
+	sprites = array
+	sprite_array_changed.emit()
 
 
 func get_palette(index: int) -> PackedByteArray:

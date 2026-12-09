@@ -15,7 +15,7 @@ func on_cell_update(_cell: BinCell) -> void:
 
 
 func on_box_update(box: BinBoxInfo) -> void:
-	if box.box_type != 3 and box.box_type != 6:
+	if !box.is_region():
 		$value.editable = false
 	else:
 		$value.editable = true

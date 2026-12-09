@@ -30,7 +30,7 @@ func mouse_button(event: InputEventMouseButton) -> void:
 				
 				elif cell_edit.box_drawing_mode:
 					box_parent.start_drawing(
-						event.position - visualizer.position)
+						event.position - transform.position)
 				
 				elif event.alt_pressed:
 					guide_mode = GuideMode.NONE
@@ -49,7 +49,7 @@ func mouse_button(event: InputEventMouseButton) -> void:
 					tentative = false
 				
 				box_parent.stop_drawing(
-					event.position - visualizer.position, true)
+					event.position - transform.position, true)
 
 
 func mouse_motion(event: InputEventMouseMotion) -> void:
@@ -59,7 +59,7 @@ func mouse_motion(event: InputEventMouseMotion) -> void:
 	user_guide_v.position -= Vector2(1, 3000)
 
 	if sprite_drag:
-		var mov_scale: float = visualizer.scale.x
+		var mov_scale: float = transform.scale.x
 		var scaled_relative: Vector2 = event.relative / mov_scale
 		accum += scaled_relative
 		var accum_floor := Vector2(floor(accum.x), floor(accum.y))
@@ -72,7 +72,7 @@ func mouse_motion(event: InputEventMouseMotion) -> void:
 		
 		accum -= accum_floor
 	
-	box_parent.drag(event.position - visualizer.position)
+	box_parent.drag(event.position - transform.position)
 
 
 func keyboard(event: InputEventKey) -> void:

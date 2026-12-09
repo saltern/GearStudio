@@ -1,9 +1,10 @@
 class_name SpriteDisplay extends TextureRect
 
+signal sprite_block_set
+
 @export var standalone: bool = false
 @export var pal_helper: PaletteEditorHelper
 @export var selection: PaletteSelection
-@export var control_sprite_index: SteppingSpinBox
 @export var use_true_texture: bool = false
 
 var session: Session
@@ -24,6 +25,8 @@ var shader: ShaderMaterial = material
 
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
 	if pal_helper:
 		pal_helper.sprite_updated.connect(update)
 	
@@ -39,12 +42,16 @@ func _ready() -> void:
 	
 	if owner is SpriteEditor:
 		owner.preview_outdated.connect(update)
+		owner.sprite_changed.connect(set_sprite)
 		owner.sprite_forced.connect(set_sprite)
 		selection.selection_changed.connect(show_selection)
 	
-	control_sprite_index.value_changed.connect(set_sprite)
-	
 	set_sprite(0)
+
+
+func set_sprite_block(new_block: BinSpriteBlock) -> void:
+	sprite_block = new_block
+	sprite_block_set.emit(sprite_block)
 
 
 func get_current_palette() -> PackedByteArray:
@@ -60,12 +67,16 @@ func get_current_palette() -> PackedByteArray:
 	
 
 func set_sprite(index: int) -> void:
+	if !sprite_block:
+		return
+	
 	index = clampi(index, 0, sprite_block.get_sprite_count() - 1)
 	sprite = sprite_block.get_sprite(index)
 	update()
 
 
 func set_reindex_pixels(enabled: bool) -> void:
+	print("Pixel reindexing: %s" % enabled)
 	reindex_pixels = enabled
 	check_reindex()
 
@@ -99,6 +110,14 @@ func set_half_clut(enabled: bool) -> void:
 
 func set_alpha_double(enabled: bool) -> void:
 	shader.set_shader_parameter("alpha_double", enabled)
+
+
+func set_alpha_halve(enabled: bool) -> void:
+	shader.set_shader_parameter("alpha_halve", enabled)
+
+
+func set_alpha_opaque(enabled: bool) -> void:
+	shader.set_shader_parameter("alpha_opaque", enabled)
 
 
 func set_palette_override(new_palette: PackedByteArray = []) -> void:

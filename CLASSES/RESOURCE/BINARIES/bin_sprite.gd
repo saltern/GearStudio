@@ -113,19 +113,22 @@ const IMAGE_FORMAT			: Image.Format = Image.Format.FORMAT_L8
 @export var width			: int
 @export var height			: int
 
+@export var texture_width_raw	: int
+@export var texture_height_raw	: int
+
 @export var texture_width	: int:
 	get:
-		return 2 ** texture_width
+		return 2 ** texture_width_raw
 	set(value):
-		texture_width = get_texture_size(value)
+		texture_width_raw = value#get_texture_size(value)
 		
 @export var texture_height	: int:
 	get:
-		return 2 ** texture_height
+		return 2 ** texture_height_raw
 	set(value):
-		texture_height = get_texture_size(value)
+		texture_height_raw = value#get_texture_size(value)
 
-const COMPRESSION: FileAccess.CompressionMode = FileAccess.COMPRESSION_DEFLATE
+const COMPRESSION: FileAccess.CompressionMode = FileAccess.COMPRESSION_FASTLZ
 
 @export var id_hash			: int
 @export var manual_hash		: bool
@@ -134,41 +137,67 @@ const COMPRESSION: FileAccess.CompressionMode = FileAccess.COMPRESSION_DEFLATE
 		if clut == CLUT.NONE:
 			return []
 		else:
-			return palette
+			if Settings.general_compression:
+				return palette.decompress(CLUT_SIZE_8_FULL, COMPRESSION)
+			else:
+				return palette
 	
 	set(value):
 		value.resize(CLUT_SIZE_8_FULL)
+		if Settings.general_compression:
+			value = value.compress(COMPRESSION)
 		palette = value
 
-var pixels_true				: PackedByteArray:
+var palette_serialization	: PackedByteArray:
 	get:
-		return pixels_true#.decompress(width * height, COMPRESSION)
+		var resized: PackedByteArray = palette.duplicate()
+		resized.resize(COLOR_SIZE * get_color_count())
+		
+		if bit_depth == DEPTH_8:
+			resized = SpriteTransformer.transform_palette(resized)
+		
+		return resized
+	set(value):
+		return
+
+@export var pixels_true		: PackedByteArray:
+	get:
+		if Settings.general_compression:
+			return pixels_true.decompress(width * height, COMPRESSION)
+		#print_debug("Uncompressed pixels_true returning...")
+		return pixels_true
+	set(value):
+		if Settings.general_compression:
+			pixels_true = value.compress(COMPRESSION)
+		else:
+			pixels_true = value
 
 @export var pixels			: PackedByteArray:
 	get:
-		#return cap_pixels(pixels_true)
+		#print_debug("Capping pixels...")
 		return SpriteTransformer.cap_pixels(
 			pixels_true, get_color_count(true) - 1
 		)
 	
 	set(value):
-		#value = value.compress(COMPRESSION)
 		pixels_true = value
 
 # Not serialized
 @export var old_clut		: CLUT = CLUT.FULL
 @export var image			: Image:
 	get:
-		#if image == null:
-			#image = Image.create_from_data(
-				#width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels
-			#)
-		#return image
-		return Image.create_from_data(
-			width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels
-		)
-	set(value):
-		return
+		if Settings.general_caching:
+			if image == null:
+				image = Image.create_from_data(
+					width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels
+				)
+			return image
+		else:
+			#print_debug("Noncached image getter returning...")
+			image = null
+			return Image.create_from_data(
+				width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels
+			)
 
 @export var image_true		: Image:
 	get:
@@ -180,12 +209,14 @@ var pixels_true				: PackedByteArray:
 
 @export var texture			: ImageTexture:
 	get:
-		#if texture == null:
-			#texture = ImageTexture.create_from_image(image)
-		#return texture
-		return ImageTexture.create_from_image(image)
-	set(value):
-		return
+		if Settings.general_caching:
+			if texture == null:
+				texture = ImageTexture.create_from_image(image)
+			return texture
+		else:
+			#print_debug("Noncached texture getter returning...")
+			texture = null
+			return ImageTexture.create_from_image(image)
 
 @export var texture_true	: ImageTexture:
 	get:
@@ -193,16 +224,17 @@ var pixels_true				: PackedByteArray:
 	set(value):
 		return
 
-@export var image_rgb		: Image:
+var image_rgb		: Image:
 	get:
 		return Image.create_from_data(
 			width, height, IMAGE_MIPMAPS, IMAGE_FORMAT,
 			SpriteTransformer.get_rgb_pixels(pixels_true, palette)
 		)
+	
 	set(value):
 		return
 
-@export var texture_rgb		: ImageTexture:
+var texture_rgb		: ImageTexture:
 	get:
 		return ImageTexture.create_from_image(image_rgb)
 	set(value):
@@ -268,10 +300,7 @@ func serialize() -> PackedByteArray:
 
 	# Palette
 	if clut != CLUT.NONE:
-		if bit_depth == DEPTH_8:
-			stream.put_data(SpriteTransformer.transform_palette(palette))
-		else:
-			stream.put_data(palette)
+		stream.put_data(palette_serialization)
 
 	# Pixel data
 	match mode:
@@ -386,8 +415,8 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 		bit_depth = stream.get_u16()
 		width = stream.get_u16()
 		height = stream.get_u16()
-		texture_width = stream.get_u16()
-		texture_height = stream.get_u16()
+		texture_width = stream.get_u16()#width
+		texture_height = stream.get_u16()#height
 		id_hash = stream.get_u16()
 
 		pal_size = COLOR_SIZE * pow(2, bit_depth)
@@ -574,54 +603,20 @@ func clear_preview() -> void:
 	texture_rgb = null
 
 
-#func update_preview() -> void:
-	#update_image()
-	#update_texture()
-#
-#
-#func update_image() -> void:
-	#image = Image.create_from_data(
-		#width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels
-	#)
-#
-#
-#func update_texture() -> void:
-	#texture = ImageTexture.create_from_image(get_image())
-
-
 func get_image() -> Image:
-	#if image == null:
-		#update_image()
 	return image
 
 
 func get_texture() -> ImageTexture:
-	#if texture == null:
-		#update_texture()
+	#print_debug("get_texture() call")
 	return texture
 
 
 func get_texture_true() -> ImageTexture:
-	#var new_image: Image = Image.create_from_data(
-		#width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, pixels_true
-	#)
-	#
-	#return ImageTexture.create_from_image(new_image)
 	return texture_true
 
 
 func get_texture_rgb() -> ImageTexture:
-	#if image_rgb == null:
-		#var rgb_pixels: PackedByteArray = SpriteTransformer.get_rgb_pixels(
-			#pixels_true, palette
-		#)
-		#image_rgb = Image.create_from_data(
-			#width, height, IMAGE_MIPMAPS, IMAGE_FORMAT, rgb_pixels
-		#)
-	#
-	#if texture_rgb == null:
-		#texture_rgb = ImageTexture.create_from_image(image_rgb)
-	
 	return texture_rgb 
 
 
@@ -629,7 +624,7 @@ func convert_as_rgb() -> void:
 	pixels_true = SpriteTransformer.get_rgb_pixels(
 		pixels_true, palette
 	)
-	#clear_preview()
+	clear_preview()
 
 
 func has_palette() -> bool:
@@ -682,7 +677,7 @@ func set_color(index: int, color: Color) -> void:
 	palette[COLOR_SIZE * index + 2] = color.b8
 	palette[COLOR_SIZE * index + 3] = color.a8
 	
-	#clear_preview()
+	clear_preview()
 
 
 func palette_halve_alpha() -> void:
@@ -719,17 +714,17 @@ func get_pixel(x: int, y: int) -> int:
 
 func flip_h() -> void:
 	pixels = SpriteTransformer.flip_horz(pixels_true, width)
-	#clear_preview()
+	clear_preview()
 
 
 func flip_v() -> void:
 	pixels = SpriteTransformer.flip_vert(pixels_true, width)
-	#clear_preview()
+	clear_preview()
 
 
 func flip_both() -> void:
 	pixels = SpriteTransformer.flip_both(pixels_true)
-	#clear_preview()
+	clear_preview()
 
 
 func reindex_pixels() -> void:
@@ -737,7 +732,7 @@ func reindex_pixels() -> void:
 		return
 	
 	pixels = SpriteTransformer.transform_pixels(pixels_true)
-	#clear_preview()
+	clear_preview()
 
 
 func reindex_palette() -> void:

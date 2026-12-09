@@ -39,7 +39,7 @@
 [ext_resource type="Script" uid="uid://ls4677cop5fy" path="res://SCENES/TABS/SHARED/CELL_EDIT/SPRITE/sprite_info_paste.gd" id="20_uu8pr"]
 [ext_resource type="Texture2D" uid="uid://bhpambb4juss6" path="res://ICONS/arrow_down.svg" id="21_586km"]
 [ext_resource type="Script" uid="uid://lchv1pomnana" path="res://SCENES/TABS/SHARED/CELL_EDIT/PREVIEW/main_preview.gd" id="21_md3df"]
-[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/visualizer.gd" id="22_4xx0u"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="22_4xx0u"]
 [ext_resource type="Texture2D" uid="uid://d20u5ru5u3txy" path="res://ICONS/arrow_right.svg" id="22_hdyd6"]
 [ext_resource type="Script" uid="uid://c78eje3ekheev" path="res://SCENES/TABS/SHARED/background_color_a.gd" id="23_jn2pb"]
 [ext_resource type="Texture2D" uid="uid://dfc7v03wdioc2" path="res://GRAPHICS/CHECKERBOARD.PNG" id="24_kifap"]
@@ -129,6 +129,8 @@ resource_local_to_scene = true
 shader = ExtResource("84_ifugv")
 shader_parameter/reindex = true
 shader_parameter/alpha_double = true
+shader_parameter/alpha_halve = false
+shader_parameter/alpha_opaque = false
 shader_parameter/palette = PackedInt32Array()
 
 [node name="CELL_EDIT_TITLE" type="MarginContainer" unique_id=1072943859 node_paths=PackedStringArray("box_draw_node", "box_type_menu", "box_edit_mode", "box_coll_draw", "box_coll_x", "box_coll_y", "box_coll_width", "box_coll_height")]
@@ -772,7 +774,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("41_nea0q")
 
-[node name="clipper" type="PanelContainer" parent="content/visualizer/preview_contents/borders" unique_id=309045253 node_paths=PackedStringArray("box_parent", "origin_point", "user_guide_h", "user_guide_v", "user_guides", "visualizer")]
+[node name="clipper" type="PanelContainer" parent="content/visualizer/preview_contents/borders" unique_id=309045253 node_paths=PackedStringArray("box_parent", "origin_point", "user_guide_h", "user_guide_v", "user_guides")]
 clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -782,7 +784,6 @@ origin_point = NodePath("visualizer/origin")
 user_guide_h = NodePath("visualizer/origin/user_guide_h")
 user_guide_v = NodePath("visualizer/origin/user_guide_v")
 user_guides = NodePath("visualizer/origin/user_guides")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="content/visualizer/preview_contents/borders/clipper" unique_id=591524328]
 texture_filter = 1
@@ -1426,12 +1427,11 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("41_nea0q")
 
-[node name="clipper" type="PanelContainer" parent="delete_cells/margin/content/preview/borders" unique_id=1648141421 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="delete_cells/margin/content/preview/borders" unique_id=1648141421]
 clip_contents = true
 layout_mode = 2
 focus_mode = 1
 script = ExtResource("45_y6307")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="delete_cells/margin/content/preview/borders/clipper" unique_id=842811569]
 position = Vector2(242, 400)
@@ -1775,12 +1775,11 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = ExtResource("41_nea0q")
 
-[node name="clipper" type="PanelContainer" parent="multi_snapshots/margin/content/preview/borders" unique_id=1117096536 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="multi_snapshots/margin/content/preview/borders" unique_id=1117096536]
 clip_contents = true
 layout_mode = 2
 focus_mode = 1
 script = ExtResource("45_y6307")
-visualizer = NodePath("visualizer")
 
 [node name="visualizer" type="Node2D" parent="multi_snapshots/margin/content/preview/borders/clipper" unique_id=791443147]
 position = Vector2(242, 400)

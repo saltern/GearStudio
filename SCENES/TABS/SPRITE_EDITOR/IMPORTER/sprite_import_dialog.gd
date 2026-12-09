@@ -1,8 +1,10 @@
 class_name SpriteImportDialog extends BasicDialog
 
 signal session_set
+signal sprite_block_set
 signal files_set
 signal placement_method_set
+signal placement_redirect_cells_set
 signal placement_manual_range_set
 signal placement_by_filename_set
 signal palette_embed_set
@@ -19,8 +21,6 @@ signal sprite_imported
 signal sprite_processed
 signal all_sprites_processed
 signal sprite_placed
-
-signal sprite_range_changed
 
 enum PlacementMethod {
 	APPEND,
@@ -45,6 +45,7 @@ var block: BinSpriteBlock
 var files: PackedStringArray
 
 var placement_method: PlacementMethod
+var placement_redirect_cells: bool
 var placement_manual_range: bool
 var placement_by_filename: bool
 var placement_position: int
@@ -78,7 +79,7 @@ func _enter_tree() -> void:
 	all_sprites_processed.connect(place_sprites)
 	
 	visible = false
-	preview.sprite_block = imported_sprites
+	preview.set_sprite_block(imported_sprites)
 
 
 func open(new_editor: SpriteEditor) -> void:
@@ -93,14 +94,14 @@ func open(new_editor: SpriteEditor) -> void:
 	
 	set_palette_override()
 	session_set.emit(session, object)
-	sprite_range_changed.emit(block)
+	sprite_block_set.emit(block)
 	show()
 
 
 func set_palette_override(index: int = 0) -> void:
 	if has_palettes():
 		var scriptable: BinScriptable = object
-		preview.set_palette_override(scriptable.get_palette(index).palette)
+		preview.set_palette_override(scriptable.get_palette_array(index))
 	else:
 		preview.set_palette_override()
 
@@ -114,7 +115,8 @@ func set_files(new_files: PackedStringArray) -> void:
 	processed_sprites.clear()
 	GlobalSignals.progress_show("SPRITE_EDIT_IMPORT_PROGRESS_TITLE", task_count)
 	WorkerThreadPool.add_group_task(
-		thread_import.bind(new_files), task_count, -1, true
+		thread_import.bind(new_files), task_count,
+		Settings.threads_max, Settings.threads_high_priority
 	)
 	
 	files_set.emit(new_files)
@@ -129,9 +131,13 @@ func has_palettes() -> bool:
 
 func get_palette_count() -> int:
 	if has_palettes():
-		return session.palettes.get_sprite_count()
-	
+		return session.get_palette_count()
 	return 0
+
+
+func set_placement_redirect_cells(enabled: bool) -> void:
+	placement_redirect_cells = enabled
+	placement_redirect_cells_set.emit(enabled)
 
 
 func set_placement_method(method: PlacementMethod) -> void:
@@ -224,7 +230,10 @@ func process_sprites() -> void:
 	processed_sprites.clear()
 	processed_sprites.resize(task_count)
 	
-	WorkerThreadPool.add_group_task(thread_process, task_count, -1, true)
+	WorkerThreadPool.add_group_task(
+		thread_process, task_count,
+		Settings.threads_max, Settings.threads_high_priority
+	)
 	
 
 func place_sprites() -> void:
@@ -309,7 +318,8 @@ func thread_place() -> void:
 				WorkerThreadPool.add_group_task(
 					replace_manual.bind(
 						semaphore, new_sprite_array, placement_from
-					), task_count, -1, true
+					), task_count,
+					Settings.threads_max, Settings.threads_high_priority
 				)
 				
 				semaphore.wait()
@@ -323,7 +333,8 @@ func thread_place() -> void:
 				WorkerThreadPool.add_group_task(
 					replace_by_filename.bind(
 						semaphore, new_sprite_array
-					), task_count, -1, true
+					), task_count,
+					Settings.threads_max, Settings.threads_high_priority
 				)
 				
 				semaphore.wait()
@@ -332,9 +343,12 @@ func thread_place() -> void:
 				replace(new_sprite_array, placement_position)
 	
 	GlobalSignals.progress_finish()
-	editor.set_sprite_array(new_sprite_array, processed_sprites.size())
+	editor.import_sprites(
+		new_sprite_array, processed_sprites.size(), placement_redirect_cells,
+		placement_position, placement_position + processed_sprites.size()
+	)
 	
-	sprite_range_changed.emit.call_deferred(block)
+	sprite_block_set.emit.call_deferred(block)
 	
 	WorkerThreadPool.wait_for_task_completion.call_deferred(
 		WorkerThreadPool.get_caller_task_id()
@@ -360,9 +374,9 @@ func replace_by_filename(
 	i: int, semaphore: Semaphore, into: Array[BinSprite]
 ) -> void:
 	#GlobalSignals.progress_show("Placing sprites...", processed_sprites.size())
+	mutex.lock()
 	var sprite: BinSprite = processed_sprites[i]
 	var at: int = clampi(files[i].to_int(), 0, into.size() - 1)
-	mutex.lock()
 	into[at] = sprite
 	mutex.unlock()
 	GlobalSignals.progress_advance()

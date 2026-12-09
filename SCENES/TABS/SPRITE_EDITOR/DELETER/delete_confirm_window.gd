@@ -1,24 +1,33 @@
 extends ConfirmationDialog
 
-@export var delete_from: SpinBox
-@export var delete_to: SpinBox
+@export var dialog: SpriteDeleteDialog
+
 @export var summon_button: Button
 @export var cannot_delete: AcceptDialog
 
-@onready var sprite_edit: SpriteEdit = get_owner()
+var editor: SpriteEditor
+var sprite_count: int = 0
+
 
 
 func _ready() -> void:
 	summon_button.pressed.connect(display)
-	confirmed.connect(delete_sprites)
+	confirmed.connect(dialog.execute_deletion)
 	size = Vector2(0, 0)
 	initial_position = Window.WINDOW_INITIAL_POSITION_CENTER_MAIN_WINDOW_SCREEN
+	
+	GlobalSignals.sprite_deleter_opened.connect(on_deleter_opened)
+
+
+func on_deleter_opened(new_editor: SpriteEditor) -> void:
+	editor = new_editor
+	sprite_count = editor.get_sprite_count()
 
 
 func display() -> void:
-	var delete_count: int = delete_to.value - delete_from.value + 1
+	var delete_count: int = dialog.to - dialog.from + 1
 	
-	if delete_count >= sprite_edit.obj_data.sprites.size():
+	if delete_count >= sprite_count:
 		cannot_delete.show()
 		return
 	
@@ -26,7 +35,3 @@ func display() -> void:
 		"count": delete_count
 	})
 	show()
-
-
-func delete_sprites() -> void:
-	sprite_edit.sprite_delete(delete_from.value, delete_to.value)

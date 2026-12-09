@@ -39,7 +39,7 @@
 [ext_resource type="Script" uid="uid://ce07edvcwysg4" path="res://SCENES/TABS/SHARED/SPRITE_EDIT/window_summon_button.gd" id="19_lfy6y"]
 [ext_resource type="Script" uid="uid://bbloqr5fyfafu" path="res://SCENES/TABS/SPRITE_EDITOR/palette_importer.gd" id="20_f1cbw"]
 [ext_resource type="Script" uid="uid://bwaqqkmcb37ld" path="res://CLASSES/CONTROL/zoomable_preview.gd" id="21_27fn0"]
-[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/visualizer.gd" id="22_8f7uu"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="22_8f7uu"]
 [ext_resource type="Script" uid="uid://ckx5lmq37jxqa" path="res://SCENES/TABS/SPRITE_EDITOR/palette_exporter.gd" id="22_dtwcn"]
 [ext_resource type="Script" uid="uid://qecwyl3pqnvj" path="res://SCENES/TABS/SPRITE_EDITOR/palette_reindex.gd" id="23_jjeie"]
 [ext_resource type="Script" uid="uid://mp06qgcrepsu" path="res://SCENES/TABS/SPRITE_EDITOR/palette_grid_size.gd" id="23_tdt6p"]
@@ -48,7 +48,11 @@
 [ext_resource type="Script" uid="uid://b72r26cjbcqj" path="res://SCENES/TABS/SPRITE_EDITOR/palette_selection.gd" id="26_2tpm8"]
 [ext_resource type="Texture2D" uid="uid://tq1ev8j8s6yn" path="res://GRAPHICS/PALGRID_HOVER.PNG" id="27_x6tge"]
 [ext_resource type="Texture2D" uid="uid://bqxqi03a3dx52" path="res://GRAPHICS/PALGRID_SELECTING.PNG" id="28_d2j2r"]
+[ext_resource type="Script" uid="uid://blax2ujuntliw" path="res://SCENES/TABS/SPRITE_EDITOR/MEMORY_USAGE/memory_usage.gd" id="29_ih31o"]
+[ext_resource type="Script" uid="uid://4udp6s77ul4k" path="res://SCENES/TABS/SPRITE_EDITOR/FIND_CELLS/find_cells.gd" id="30_8wupo"]
 [ext_resource type="Script" uid="uid://cvq25y2r7xtud" path="res://SCENES/TABS/SPRITE_EDITOR/palette_color_picker.gd" id="30_mau1i"]
+[ext_resource type="Script" uid="uid://bdx7bgro56dj6" path="res://SCENES/TABS/SPRITE_EDITOR/FIND_CELLS/results.gd" id="31_31onm"]
+[ext_resource type="Script" uid="uid://bmrourv34iwst" path="res://SCENES/TABS/SPRITE_EDITOR/FIND_CELLS/results_header.gd" id="31_qhjg1"]
 [ext_resource type="Script" uid="uid://b07y0f2qq2030" path="res://SCENES/TABS/SPRITE_EDITOR/palette_by_channel.gd" id="35_bxqq6"]
 [ext_resource type="Script" uid="uid://dw5aflstffho6" path="res://CLASSES/NODE/palette_editor_helper.gd" id="37_lfy6y"]
 [ext_resource type="Script" uid="uid://c78eje3ekheev" path="res://SCENES/TABS/SHARED/background_color_a.gd" id="39_rkkj2"]
@@ -69,6 +73,8 @@ border_width_bottom = 1
 resource_local_to_scene = true
 shader = ExtResource("14_7pv4t")
 shader_parameter/alpha_double = true
+shader_parameter/alpha_halve = false
+shader_parameter/alpha_opaque = false
 shader_parameter/as_rgb = false
 shader_parameter/reindex_pixels = false
 shader_parameter/reindex_palette = false
@@ -101,6 +107,8 @@ blend_mode = 1
 resource_local_to_scene = true
 shader = ExtResource("14_7pv4t")
 shader_parameter/alpha_double = true
+shader_parameter/alpha_halve = false
+shader_parameter/alpha_opaque = false
 shader_parameter/as_rgb = false
 shader_parameter/reindex_pixels = false
 shader_parameter/reindex_palette = false
@@ -134,31 +142,16 @@ metadata/_custom_type_script = "uid://dw5aflstffho6"
 [node name="editor" type="VBoxContainer" parent="." unique_id=1361698937]
 layout_mode = 2
 
-[node name="content" type="HBoxContainer" parent="editor" unique_id=753960067]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="control_panel" type="VBoxContainer" parent="editor/content" unique_id=894969306]
-custom_minimum_size = Vector2(300, 0)
+[node name="menu" type="MenuBar" parent="editor" unique_id=2011268830]
 layout_mode = 2
 
-[node name="menu" type="MenuBar" parent="editor/content/control_panel" unique_id=2011268830]
-layout_mode = 2
-
-[node name="Sprites" type="PopupMenu" parent="editor/content/control_panel/menu" unique_id=1932808088]
+[node name="Sprites" type="PopupMenu" parent="editor/menu" unique_id=1932808088]
 oversampling_override = 1.0
 size = Vector2i(183, 100)
 hide_on_checkable_item_selection = false
-item_count = 3
-item_0/text = "Import..."
-item_0/id = 0
-item_1/text = "Export..."
-item_1/id = 1
-item_2/text = "Delete..."
-item_2/id = 2
 script = ExtResource("3_dqpwr")
 
-[node name="Preview" type="PopupMenu" parent="editor/content/control_panel/menu" unique_id=1596363992 node_paths=PackedStringArray("sprite_background")]
+[node name="View" type="PopupMenu" parent="editor/menu" unique_id=1596363992 node_paths=PackedStringArray("sprite_background")]
 oversampling_override = 1.0
 size = Vector2i(183, 100)
 hide_on_checkable_item_selection = false
@@ -167,21 +160,18 @@ item_0/text = "Solid background"
 item_0/checkable = 1
 item_0/id = 0
 script = ExtResource("46_eucjh")
-sprite_background = NodePath("../../../preview/borders/clipper/visualizer/sprite/bounds")
+sprite_background = NodePath("../../content/preview/borders/clipper/transform/sprite/bounds")
 
-[node name="Tools" type="PopupMenu" parent="editor/content/control_panel/menu" unique_id=844570232 node_paths=PackedStringArray("batch_dialog")]
+[node name="Tools" type="PopupMenu" parent="editor/menu" unique_id=844570232 node_paths=PackedStringArray("batch_dialog", "memory_dialog", "cells_dialog")]
 oversampling_override = 1.0
 size = Vector2i(188, 100)
 hide_on_checkable_item_selection = false
-item_count = 2
-item_0/text = "Batch processing..."
-item_0/id = 0
-item_1/text = "Find cells with this sprite"
-item_1/id = 1
 script = ExtResource("4_j87ms")
 batch_dialog = NodePath("../batch")
+memory_dialog = NodePath("../memory_usage")
+cells_dialog = NodePath("../find_cells")
 
-[node name="batch" type="Window" parent="editor/content/control_panel/menu" unique_id=721382806 node_paths=PackedStringArray("palette_preview", "preview")]
+[node name="batch" type="Window" parent="editor/menu" unique_id=721382806 node_paths=PackedStringArray("palette_preview", "preview")]
 oversampling_override = 1.0
 title = "Batch processing"
 initial_position = 2
@@ -191,49 +181,49 @@ transient = true
 exclusive = true
 script = ExtResource("8_tgars")
 palette_preview = NodePath("margin/content/controls/scroll/categories/actions/content/pal_container/palette_grid/color_display")
-preview = NodePath("margin/content/preview/borders/clipper/visualizer/sprite")
+preview = NodePath("margin/content/preview/borders/clipper/transform/sprite")
 
-[node name="margin" type="MarginContainer" parent="editor/content/control_panel/menu/batch" unique_id=1491229970]
+[node name="margin" type="MarginContainer" parent="editor/menu/batch" unique_id=1491229970]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="content" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin" unique_id=2055656270]
+[node name="content" type="HBoxContainer" parent="editor/menu/batch/margin" unique_id=2055656270]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="controls" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content" unique_id=1002334642]
+[node name="controls" type="VBoxContainer" parent="editor/menu/batch/margin/content" unique_id=1002334642]
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 
-[node name="scroll" type="ScrollContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls" unique_id=1417518441]
+[node name="scroll" type="ScrollContainer" parent="editor/menu/batch/margin/content/controls" unique_id=1417518441]
 layout_mode = 2
 size_flags_vertical = 3
 vertical_scroll_mode = 4
 
-[node name="categories" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll" unique_id=1368842256]
+[node name="categories" type="VBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll" unique_id=1368842256]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="range" type="FoldableContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories" unique_id=71351395]
+[node name="range" type="FoldableContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories" unique_id=71351395]
 layout_mode = 2
 title = "Range"
 
-[node name="content" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range" unique_id=681350203]
+[node name="content" type="VBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/range" unique_id=681350203]
 layout_mode = 2
 
-[node name="from" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content" unique_id=625651163]
+[node name="from" type="HBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content" unique_id=625651163]
 layout_mode = 2
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=1018507658]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=1018507658]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "From sprite"
 
-[node name="value" type="SpinBox" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=370055920 node_paths=PackedStringArray("batch_tool", "limiter_max")]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=370055920 node_paths=PackedStringArray("batch_tool", "limiter_max")]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("9_qq2li")
@@ -241,15 +231,15 @@ batch_tool = NodePath("../../../../../../../../..")
 limiter_max = NodePath("../../to/value")
 metadata/_custom_type_script = "uid://ojsjmxp21twu"
 
-[node name="to" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content" unique_id=105087510]
+[node name="to" type="HBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content" unique_id=105087510]
 layout_mode = 2
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=155024808]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=155024808]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "To sprite"
 
-[node name="value" type="SpinBox" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=1974024536 node_paths=PackedStringArray("batch_tool", "limiter_min")]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=1974024536 node_paths=PackedStringArray("batch_tool", "limiter_min")]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("9_qq2li")
@@ -258,35 +248,35 @@ mode = 1
 limiter_min = NodePath("../../from/value")
 metadata/_custom_type_script = "uid://ojsjmxp21twu"
 
-[node name="actions" type="FoldableContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories" unique_id=1131704608]
+[node name="actions" type="FoldableContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories" unique_id=1131704608]
 layout_mode = 2
 title = "Actions"
 
-[node name="content" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions" unique_id=1037233784]
+[node name="content" type="VBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions" unique_id=1037233784]
 layout_mode = 2
 
-[node name="reindex_pixels" type="CheckButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=611228065 node_paths=PackedStringArray("batch_tool")]
+[node name="reindex_pixels" type="CheckButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=611228065 node_paths=PackedStringArray("batch_tool")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Reindex pixels"
 script = ExtResource("8_qq2li")
 batch_tool = NodePath("../../../../../../../..")
 
-[node name="reindex_palettes" type="CheckButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1382322894 node_paths=PackedStringArray("batch_tool")]
+[node name="reindex_palettes" type="CheckButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1382322894 node_paths=PackedStringArray("batch_tool")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Reindex palettes"
 script = ExtResource("9_efox0")
 batch_tool = NodePath("../../../../../../../..")
 
-[node name="flip_h" type="CheckButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1694244540 node_paths=PackedStringArray("batch_tool")]
+[node name="flip_h" type="CheckButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1694244540 node_paths=PackedStringArray("batch_tool")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Flip horizontally"
 script = ExtResource("10_efox0")
 batch_tool = NodePath("../../../../../../../..")
 
-[node name="flip_v" type="CheckButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=514115080 node_paths=PackedStringArray("batch_tool")]
+[node name="flip_v" type="CheckButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=514115080 node_paths=PackedStringArray("batch_tool")]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 text = "Flip vertically"
@@ -294,16 +284,16 @@ script = ExtResource("10_efox0")
 mode = 1
 batch_tool = NodePath("../../../../../../../..")
 
-[node name="bit_depth" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1715738284]
+[node name="bit_depth" type="HBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1715738284]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/bit_depth" unique_id=1545092727]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/bit_depth" unique_id=1545092727]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Bit depth"
 
-[node name="value" type="OptionButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/bit_depth" unique_id=613543875 node_paths=PackedStringArray("batch_tool")]
+[node name="value" type="OptionButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/bit_depth" unique_id=613543875 node_paths=PackedStringArray("batch_tool")]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
@@ -313,17 +303,17 @@ fit_to_longest_item = false
 script = ExtResource("11_j87ms")
 batch_tool = NodePath("../../../../../../../../..")
 
-[node name="clut_size" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1629108774]
+[node name="clut_size" type="HBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1629108774]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 script = ExtResource("9_eqjkf")
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/clut_size" unique_id=601286397]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/clut_size" unique_id=601286397]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CLUT mode"
 
-[node name="value" type="OptionButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/clut_size" unique_id=1215645622 node_paths=PackedStringArray("batch_tool")]
+[node name="value" type="OptionButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/clut_size" unique_id=1215645622 node_paths=PackedStringArray("batch_tool")]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
@@ -331,17 +321,17 @@ text_overrun_behavior = 5
 script = ExtResource("13_dqpwr")
 batch_tool = NodePath("../../../../../../../../..")
 
-[node name="palette_replacement" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=34046611]
+[node name="palette_replacement" type="HBoxContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=34046611]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 script = ExtResource("9_eqjkf")
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=85758955]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=85758955]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Palette replacement"
 
-[node name="value" type="OptionButton" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=1872370997 node_paths=PackedStringArray("batch_tool", "file_browser")]
+[node name="value" type="OptionButton" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=1872370997 node_paths=PackedStringArray("batch_tool", "file_browser")]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
@@ -351,7 +341,7 @@ script = ExtResource("14_efqxx")
 batch_tool = NodePath("../../../../../../../../..")
 file_browser = NodePath("../palette_browser")
 
-[node name="palette_browser" type="FileDialog" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=1065387380 node_paths=PackedStringArray("batch_tool")]
+[node name="palette_browser" type="FileDialog" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/palette_replacement" unique_id=1065387380 node_paths=PackedStringArray("batch_tool")]
 title = "Open a File"
 file_mode = 0
 access = 2
@@ -360,14 +350,14 @@ use_native_dialog = true
 script = ExtResource("15_oal4j")
 batch_tool = NodePath("../../../../../../../../..")
 
-[node name="pal_container" type="CenterContainer" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1873922725 node_paths=PackedStringArray("replacement_mode")]
+[node name="pal_container" type="CenterContainer" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content" unique_id=1873922725 node_paths=PackedStringArray("replacement_mode")]
 visible = false
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 script = ExtResource("8_efox0")
 replacement_mode = NodePath("../palette_replacement/value")
 
-[node name="palette_grid" type="TextureRect" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/pal_container" unique_id=727803682]
+[node name="palette_grid" type="TextureRect" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/pal_container" unique_id=727803682]
 texture_filter = 1
 custom_minimum_size = Vector2(273, 273)
 layout_mode = 2
@@ -376,7 +366,7 @@ size_flags_vertical = 4
 texture = ExtResource("1_nkgc2")
 stretch_mode = 1
 
-[node name="color_display" type="Control" parent="editor/content/control_panel/menu/batch/margin/content/controls/scroll/categories/actions/content/pal_container/palette_grid" unique_id=1717374809]
+[node name="color_display" type="Control" parent="editor/menu/batch/margin/content/controls/scroll/categories/actions/content/pal_container/palette_grid" unique_id=1717374809]
 custom_minimum_size = Vector2(272, 272)
 layout_mode = 1
 anchors_preset = 15
@@ -392,32 +382,32 @@ mouse_filter = 2
 script = ExtResource("23_wbp26")
 direct_mode = true
 
-[node name="apply" type="Button" parent="editor/content/control_panel/menu/batch/margin/content/controls" unique_id=452925605 node_paths=PackedStringArray("batch_tool")]
+[node name="apply" type="Button" parent="editor/menu/batch/margin/content/controls" unique_id=452925605 node_paths=PackedStringArray("batch_tool")]
 layout_mode = 2
 size_flags_vertical = 8
 text = "Apply"
 script = ExtResource("19_ima0k")
 batch_tool = NodePath("../../../..")
 
-[node name="separator" type="VSeparator" parent="editor/content/control_panel/menu/batch/margin/content" unique_id=1321672322]
+[node name="separator" type="VSeparator" parent="editor/menu/batch/margin/content" unique_id=1321672322]
 layout_mode = 2
 
-[node name="preview" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content" unique_id=1094255727]
+[node name="preview" type="VBoxContainer" parent="editor/menu/batch/margin/content" unique_id=1094255727]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="content" type="VBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/preview" unique_id=1387901447]
+[node name="content" type="VBoxContainer" parent="editor/menu/batch/margin/content/preview" unique_id=1387901447]
 layout_mode = 2
 
-[node name="sprite" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/preview/content" unique_id=1327038868]
+[node name="sprite" type="HBoxContainer" parent="editor/menu/batch/margin/content/preview/content" unique_id=1327038868]
 layout_mode = 2
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/preview/content/sprite" unique_id=1078505712]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/preview/content/sprite" unique_id=1078505712]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Preview sprite"
 
-[node name="value" type="SpinBox" parent="editor/content/control_panel/menu/batch/margin/content/preview/content/sprite" unique_id=577233468 node_paths=PackedStringArray("limiter_min", "limiter_max")]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/preview/content/sprite" unique_id=577233468 node_paths=PackedStringArray("limiter_min", "limiter_max")]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
@@ -426,39 +416,39 @@ limiter_min = NodePath("../../../../controls/scroll/categories/range/content/fro
 limiter_max = NodePath("../../../../controls/scroll/categories/range/content/to/value")
 metadata/_custom_type_script = "uid://ojsjmxp21twu"
 
-[node name="palette" type="HBoxContainer" parent="editor/content/control_panel/menu/batch/margin/content/preview/content" unique_id=2127990584]
+[node name="palette" type="HBoxContainer" parent="editor/menu/batch/margin/content/preview/content" unique_id=2127990584]
 layout_mode = 2
 
-[node name="title" type="Label" parent="editor/content/control_panel/menu/batch/margin/content/preview/content/palette" unique_id=1502033227]
+[node name="title" type="Label" parent="editor/menu/batch/margin/content/preview/content/palette" unique_id=1502033227]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Preview palette"
 
-[node name="value" type="SpinBox" parent="editor/content/control_panel/menu/batch/margin/content/preview/content/palette" unique_id=199712138]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/preview/content/palette" unique_id=199712138]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
 script = ExtResource("3_d0clq")
 metadata/_custom_type_script = "uid://ojsjmxp21twu"
 
-[node name="borders" type="PanelContainer" parent="editor/content/control_panel/menu/batch/margin/content/preview" unique_id=322888087]
+[node name="borders" type="PanelContainer" parent="editor/menu/batch/margin/content/preview" unique_id=322888087]
 clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_gv0qh")
 
-[node name="clipper" type="PanelContainer" parent="editor/content/control_panel/menu/batch/margin/content/preview/borders" unique_id=618799873 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="editor/menu/batch/margin/content/preview/borders" unique_id=618799873 node_paths=PackedStringArray("transform")]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-visualizer = NodePath("visualizer")
+transform = NodePath("transform")
 
-[node name="visualizer" type="Node2D" parent="editor/content/control_panel/menu/batch/margin/content/preview/borders/clipper" unique_id=1292197253]
+[node name="transform" type="Node2D" parent="editor/menu/batch/margin/content/preview/borders/clipper" unique_id=1292197253]
 position = Vector2(471, 337)
 script = ExtResource("22_8f7uu")
 
-[node name="background_a" type="ColorRect" parent="editor/content/control_panel/menu/batch/margin/content/preview/borders/clipper/visualizer" unique_id=1410329678]
+[node name="background_a" type="ColorRect" parent="editor/menu/batch/margin/content/preview/borders/clipper/transform" unique_id=1410329678]
 texture_filter = 1
 custom_minimum_size = Vector2(3000, 3000)
 anchors_preset = 8
@@ -477,7 +467,7 @@ color = Color(0.376471, 0.376471, 0.376471, 1)
 script = ExtResource("39_rkkj2")
 metadata/_edit_lock_ = true
 
-[node name="background_b" type="TextureRect" parent="editor/content/control_panel/menu/batch/margin/content/preview/borders/clipper/visualizer/background_a" unique_id=892679044]
+[node name="background_b" type="TextureRect" parent="editor/menu/batch/margin/content/preview/borders/clipper/transform/background_a" unique_id=892679044]
 modulate = Color(0.25098, 0.25098, 0.25098, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -491,7 +481,7 @@ stretch_mode = 1
 script = ExtResource("41_fscsg")
 metadata/_edit_lock_ = true
 
-[node name="sprite" type="TextureRect" parent="editor/content/control_panel/menu/batch/margin/content/preview/borders/clipper/visualizer" unique_id=1782719154 node_paths=PackedStringArray("pal_helper", "selection", "control_sprite_index")]
+[node name="sprite" type="TextureRect" parent="editor/menu/batch/margin/content/preview/borders/clipper/transform" unique_id=1782719154 node_paths=PackedStringArray("pal_helper", "selection")]
 texture_filter = 1
 material = SubResource("ShaderMaterial_efox0")
 anchors_preset = 8
@@ -503,11 +493,165 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("17_smuy5")
-pal_helper = NodePath("../../../../../../../../../../../../PaletteEditorHelper")
-selection = NodePath("../../../../../../../../../editors/content/palette/content/palette_grid/selection_manager")
-control_sprite_index = NodePath("../../../../content/sprite/value")
+pal_helper = NodePath("../../../../../../../../../../PaletteEditorHelper")
+selection = NodePath("../../../../../../../../../content/control_panel/editors/content/palette/content/palette_grid/selection_manager")
 use_true_texture = true
 metadata/_custom_type_script = "uid://b1sa2xlb1v8w3"
+
+[node name="memory_usage" type="Window" parent="editor/menu" unique_id=436217065 node_paths=PackedStringArray("result_this_compressed", "result_this_decompressed", "result_all", "button_this", "button_all")]
+oversampling_override = 1.0
+title = "Sprite memory usage"
+initial_position = 2
+size = Vector2i(400, 200)
+visible = false
+unresizable = true
+force_native = true
+script = ExtResource("29_ih31o")
+result_this_compressed = NodePath("margin/content/center/results/this_compressed/value_comp")
+result_this_decompressed = NodePath("margin/content/center/results/this_full/value_full")
+result_all = NodePath("margin/content/center/results/all/value_all")
+button_this = NodePath("margin/content/buttons/calculate_this")
+button_all = NodePath("margin/content/buttons/calculate_all")
+
+[node name="margin" type="MarginContainer" parent="editor/menu/memory_usage" unique_id=690344102]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="content" type="VBoxContainer" parent="editor/menu/memory_usage/margin" unique_id=151536321]
+layout_mode = 2
+
+[node name="center" type="VBoxContainer" parent="editor/menu/memory_usage/margin/content" unique_id=914954490]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="results" type="VBoxContainer" parent="editor/menu/memory_usage/margin/content/center" unique_id=2006223717]
+layout_mode = 2
+
+[node name="this_compressed" type="HBoxContainer" parent="editor/menu/memory_usage/margin/content/center/results" unique_id=2041333827]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/this_compressed" unique_id=251185617]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "This sprite, compressed:"
+vertical_alignment = 1
+
+[node name="value_comp" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/this_compressed" unique_id=1510737762]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+text = "-"
+vertical_alignment = 1
+
+[node name="this_full" type="HBoxContainer" parent="editor/menu/memory_usage/margin/content/center/results" unique_id=185308762]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/this_full" unique_id=485615317]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "This sprite, decompressed:"
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="value_full" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/this_full" unique_id=1205265273]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+text = "-"
+vertical_alignment = 1
+
+[node name="all" type="HBoxContainer" parent="editor/menu/memory_usage/margin/content/center/results" unique_id=1305461017]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/all" unique_id=12188009]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "All sprites in object, compressed:"
+vertical_alignment = 1
+autowrap_trim_flags = 128
+
+[node name="value_all" type="Label" parent="editor/menu/memory_usage/margin/content/center/results/all" unique_id=2050533987]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 10
+text = "-"
+vertical_alignment = 1
+
+[node name="buttons" type="HBoxContainer" parent="editor/menu/memory_usage/margin/content" unique_id=1558183267]
+layout_mode = 2
+
+[node name="calculate_this" type="Button" parent="editor/menu/memory_usage/margin/content/buttons" unique_id=386278938]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Calculate this sprite"
+
+[node name="calculate_all" type="Button" parent="editor/menu/memory_usage/margin/content/buttons" unique_id=483638894]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Calculate all sprites"
+
+[node name="find_cells" type="Window" parent="editor/menu" unique_id=993153462]
+oversampling_override = 1.0
+title = "Cells using this sprite"
+initial_position = 2
+size = Vector2i(300, 300)
+visible = false
+script = ExtResource("30_8wupo")
+
+[node name="margin" type="MarginContainer" parent="editor/menu/find_cells" unique_id=1390856068]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="content" type="VBoxContainer" parent="editor/menu/find_cells/margin" unique_id=398768737]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+
+[node name="header" type="Label" parent="editor/menu/find_cells/margin/content" unique_id=561289451]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "<LOC!> The following cells use sprite #%s:"
+vertical_alignment = 1
+script = ExtResource("31_qhjg1")
+
+[node name="scroll" type="ScrollContainer" parent="editor/menu/find_cells/margin/content" unique_id=705921567]
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 4
+
+[node name="results" type="Label" parent="editor/menu/find_cells/margin/content/scroll" unique_id=1336647390 node_paths=PackedStringArray("copy_button")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Cell #1
+Cell #2
+Cell #3"
+script = ExtResource("31_31onm")
+copy_button = NodePath("../../copy")
+
+[node name="copy" type="Button" parent="editor/menu/find_cells/margin/content" unique_id=680506486]
+layout_mode = 2
+text = "Copy to clipboard"
+
+[node name="content" type="HBoxContainer" parent="editor" unique_id=753960067]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="control_panel" type="VBoxContainer" parent="editor/content" unique_id=894969306]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
 
 [node name="selectors" type="VBoxContainer" parent="editor/content/control_panel" unique_id=88877410]
 layout_mode = 2
@@ -593,7 +737,7 @@ tooltip_text = "Reindex"
 icon = ExtResource("4_smuy5")
 icon_alignment = 1
 script = ExtResource("6_goolq")
-batch_dialog = NodePath("../../../../../../menu/batch")
+batch_dialog = NodePath("../../../../../../../../menu/batch")
 
 [node name="toggle_depth" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/tools" unique_id=777016767]
 layout_mode = 2
@@ -839,19 +983,20 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_j87ms")
 metadata/_edit_lock_ = true
 
-[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=1983692362 node_paths=PackedStringArray("visualizer")]
+[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=1983692362 node_paths=PackedStringArray("transform")]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-visualizer = NodePath("visualizer")
+transform = NodePath("transform")
 metadata/_edit_lock_ = true
 
-[node name="visualizer" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=762893186]
+[node name="transform" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=979386475]
 material = SubResource("CanvasItemMaterial_eucjh")
 position = Vector2(471, 337)
 script = ExtResource("22_8f7uu")
+metadata/_custom_type_script = "uid://bv55m7m2123u6"
 
-[node name="background_a" type="ColorRect" parent="editor/content/preview/borders/clipper/visualizer" unique_id=1905276979]
+[node name="background_a" type="ColorRect" parent="editor/content/preview/borders/clipper/transform" unique_id=1905276979]
 texture_filter = 1
 custom_minimum_size = Vector2(3000, 3000)
 anchors_preset = 8
@@ -870,7 +1015,7 @@ color = Color(0.376471, 0.376471, 0.376471, 1)
 script = ExtResource("39_rkkj2")
 metadata/_edit_lock_ = true
 
-[node name="background_b" type="TextureRect" parent="editor/content/preview/borders/clipper/visualizer/background_a" unique_id=1370229842]
+[node name="background_b" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/background_a" unique_id=1370229842]
 modulate = Color(0.25098, 0.25098, 0.25098, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -884,7 +1029,7 @@ stretch_mode = 1
 script = ExtResource("41_fscsg")
 metadata/_edit_lock_ = true
 
-[node name="sprite" type="TextureRect" parent="editor/content/preview/borders/clipper/visualizer" unique_id=1067766527 node_paths=PackedStringArray("pal_helper", "selection", "control_sprite_index")]
+[node name="sprite" type="TextureRect" parent="editor/content/preview/borders/clipper/transform" unique_id=1067766527 node_paths=PackedStringArray("pal_helper", "selection")]
 texture_filter = 1
 material = SubResource("ShaderMaterial_hsdhq")
 anchors_preset = 8
@@ -898,10 +1043,9 @@ mouse_filter = 2
 script = ExtResource("17_smuy5")
 pal_helper = NodePath("../../../../../../../PaletteEditorHelper")
 selection = NodePath("../../../../../control_panel/editors/content/palette/content/palette_grid/selection_manager")
-control_sprite_index = NodePath("../../../../../control_panel/selectors/sprite_index/value")
 metadata/_custom_type_script = "uid://b1sa2xlb1v8w3"
 
-[node name="bounds" type="ColorRect" parent="editor/content/preview/borders/clipper/visualizer/sprite" unique_id=1398277218 node_paths=PackedStringArray("display_toggle")]
+[node name="bounds" type="ColorRect" parent="editor/content/preview/borders/clipper/transform/sprite" unique_id=1398277218 node_paths=PackedStringArray("display_toggle")]
 visible = false
 show_behind_parent = true
 layout_mode = 1

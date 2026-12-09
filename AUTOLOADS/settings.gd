@@ -54,6 +54,12 @@ const CUSTOM_PATH: String = "/custom"
 const CFG_SECTION_GENERAL: String = "general"
 const CFG_GENERAL_LANGUAGE: String = "language"
 const CFG_GENERAL_REINDEX_MODE: String = "reindex_mode"
+const CFG_GENERAL_CACHING: String = "caching"
+const CFG_GENERAL_COMPRESSION: String = "compression"
+
+const CFG_SECTION_THREADS: String = "multithreading"
+const CFG_THREADS_MAX: String = "max_threads"
+const CFG_THREADS_HIGH_PRIORITY: String = "high_priority"
 
 const CFG_SECTION_CUSTOM: String = "customization"
 const CFG_CUSTOM_BG_A: String = "color_bg_a"
@@ -94,8 +100,15 @@ const CFG_MISC_REOPEN: String = "allow_reopen"
 
 const ORIGIN_ICON_SIZE: int = 21
 
+const THREADS_MIN: int = 2
+
 var general_language: String = "en"
 var general_reindex_mode: bool = true
+var general_caching: bool = false
+var general_compression: bool = false
+
+var threads_max: int = 4
+var threads_high_priority: bool = false
 
 var custom_color_bg_a: Color = Color8(0x60, 0x60, 0x60)
 var custom_color_bg_b: Color = Color8(0x40, 0x40, 0x40)
@@ -230,6 +243,24 @@ func load_config() -> bool:
 		CFG_SECTION_GENERAL, CFG_GENERAL_REINDEX_MODE, general_reindex_mode
 	)
 	
+	general_caching = config.get_value(
+		CFG_SECTION_GENERAL, CFG_GENERAL_CACHING, general_caching
+	)
+	general_compression = config.get_value(
+		CFG_SECTION_GENERAL, CFG_GENERAL_COMPRESSION, general_compression
+	)
+	
+	threads_max = config.get_value(
+		CFG_SECTION_THREADS, CFG_THREADS_MAX, threads_max
+	)
+	threads_high_priority = config.get_value(
+		CFG_SECTION_THREADS, CFG_THREADS_HIGH_PRIORITY, threads_high_priority
+	)
+	if threads_max < 1:
+		threads_max = -1
+	elif threads_max < 2:
+		threads_max = THREADS_MIN
+	
 	custom_color_status = config.get_value(
 		CFG_SECTION_CUSTOM, CFG_CUSTOM_STATUS, custom_color_status
 	)
@@ -316,6 +347,23 @@ func load_config() -> bool:
 func save_config() -> bool:
 	config.set_value(
 		CFG_SECTION_GENERAL, CFG_GENERAL_LANGUAGE, general_language
+	)
+	config.set_value(
+		CFG_SECTION_GENERAL, CFG_GENERAL_REINDEX_MODE, general_reindex_mode
+	)
+	
+	config.set_value(
+		CFG_SECTION_GENERAL, CFG_GENERAL_CACHING, general_caching
+	)
+	config.set_value(
+		CFG_SECTION_GENERAL, CFG_GENERAL_COMPRESSION, general_compression
+	)
+	
+	config.set_value(
+		CFG_SECTION_THREADS, CFG_THREADS_MAX, threads_max
+	)
+	config.set_value(
+		CFG_SECTION_THREADS, CFG_THREADS_HIGH_PRIORITY, threads_high_priority
 	)
 		
 	config.set_value(

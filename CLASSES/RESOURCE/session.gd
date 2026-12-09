@@ -86,3 +86,9 @@ func get_palette(index: int) -> PackedByteArray:
 
 func get_current_palette() -> PackedByteArray:
 	return get_palette(palette_index)
+
+
+func get_palette_count() -> int:
+	if has_palettes():
+		return palettes.get_sprite_count()
+	return 0

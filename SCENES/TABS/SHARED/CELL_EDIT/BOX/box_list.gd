@@ -62,7 +62,7 @@ func get_type_text(box_info: BinBoxInfo) -> String:
 	var type: String = STRING_BOX_TYPE_UNKNOWN
 	
 	if box_info.is_region():
-		type = box_types[box_info.box_type]
+		type = box_types[box_info.type]
 		
 		var offset_x: String = "%s" % (box_info.crop_x_offset)
 		var offset_y: String = "%s" % (box_info.crop_y_offset)

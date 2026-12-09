@@ -1,6 +1,7 @@
-extends Node2D
+class_name PreviewTransform extends Node2D
 
-const MAX_ZOOM: int = 8
+const MAX_ZOOM	: int = 8
+const MAX_PAN	: int = 1500
 
 var old_size: Vector2
 
@@ -15,8 +16,12 @@ func _process(_delta: float) -> void:
 	if !is_visible_in_tree():
 		return
 	
-	position.x = clampi(position.x, -1500 * scale.x + get_parent().size.x, 1500 * scale.x)
-	position.y = clampi(position.y, -1500 * scale.y + get_parent().size.y, 1500 * scale.y)
+	position.x = clampi(
+		position.x, -MAX_PAN * scale.x + get_parent().size.x, MAX_PAN * scale.x
+	)
+	position.y = clampi(
+		position.y, -MAX_PAN * scale.y + get_parent().size.y, MAX_PAN * scale.y
+	)
 
 
 # Keep center point on window resize

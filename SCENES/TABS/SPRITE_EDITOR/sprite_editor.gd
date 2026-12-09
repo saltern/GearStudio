@@ -11,6 +11,12 @@ enum Mode {
 	SCRIPTABLE,
 }
 
+enum PasteMode {
+	BEFORE,
+	HERE,
+	AFTER,
+}
+
 var undo_redo: UndoRedo = UndoRedo.new()
 
 var mode: Mode
@@ -51,6 +57,16 @@ func _input(event: InputEvent) -> void:
 	
 	if not event is InputEventKey:
 		return
+	
+	if Input.is_action_just_pressed("ui_copy"):
+		copy_sprite()
+	
+	if Input.is_action_just_pressed("ui_paste_special1"):
+		paste_sprite(PasteMode.BEFORE)
+	elif Input.is_action_just_pressed("ui_paste_special2"):
+		paste_sprite(PasteMode.AFTER)
+	elif Input.is_action_just_pressed("ui_paste"):
+		paste_sprite(PasteMode.HERE)
 	
 	if Input.is_action_just_pressed("redo"):
 		redo()
@@ -134,9 +150,10 @@ func set_sprite(index: int) -> void:
 	pal_helper.set_sprite(this_sprite)
 	pal_helper.edit_index = index
 	
-	notify_preview_outdated()
+	sprite_changed.emit(index)
+	
+	#notify_preview_outdated()		# Unnecessary extra call
 	notify_info_outdated()
-	sprite_changed.emit()
 
 
 func force_sprite(index: int) -> void:
@@ -156,6 +173,78 @@ func get_sprite(index: int) -> BinSprite:
 		return null
 
 
+func copy_sprite() -> void:
+	Clipboard.sprite = this_sprite
+
+
+func paste_sprite(paste_mode: PasteMode, redirect: bool = true) -> void:
+	if Clipboard.sprite == null:
+		Status.set_status("<LOC!> Clipboard empty, nothing pasted.")
+		return
+	
+	var action_text: String = "ACTION_SPRITE_EDIT_PASTE"
+	
+	undo_redo.create_action(action_text)
+	status_register_action(action_text)
+	
+	match paste_mode:
+		PasteMode.BEFORE:
+			undo_redo.add_do_method(insert_sprite.bind(sprite_index, Clipboard.sprite))
+			undo_redo.add_undo_property(sprite_block, "sprites", sprite_block.sprites)
+			
+			if redirect:
+				redirect_cells(sprite_index - 1, sprite_index, 1)
+			
+			undo_redo.add_do_method(force_sprite.bind(sprite_index))
+			undo_redo.add_do_method(sprite_range_changed.emit)
+			undo_redo.add_undo_method(sprite_range_changed.emit)
+			
+		PasteMode.HERE:
+			var old_sprite: BinSprite = sprite_block.get_sprite(sprite_index)
+			
+			undo_redo.add_do_method(
+				paste_sprite_commit.bind(sprite_index, Clipboard.sprite)
+			)
+			
+			undo_redo.add_undo_method(
+				paste_sprite_commit.bind(sprite_index, old_sprite)
+			)
+			
+			undo_redo.add_do_method(force_sprite.bind(sprite_index))
+			
+		PasteMode.AFTER:
+			undo_redo.add_do_method(insert_sprite.bind(sprite_index + 1, Clipboard.sprite))
+			undo_redo.add_undo_property(sprite_block, "sprites", sprite_block.sprites)
+			
+			if redirect:
+				redirect_cells(sprite_index, sprite_index + 1, 1)
+			
+			undo_redo.add_do_method(force_sprite.bind(sprite_index + 1))
+			undo_redo.add_do_method(sprite_range_changed.emit)
+			undo_redo.add_undo_method(sprite_range_changed.emit)
+	
+	undo_redo.add_undo_method(force_sprite.bind(sprite_index))
+	
+	undo_redo.commit_action()
+
+
+func insert_sprite(at: int, sprite: BinSprite) -> void:
+	var new_array: Array[BinSprite] = []
+	
+	if at > 0:
+		new_array = sprite_block.sprites.slice(0, at)
+	
+	new_array.append(sprite.duplicate())
+	new_array.append_array(sprite_block.sprites.slice(at))
+	
+	sprite_block.sprites = new_array
+
+
+func paste_sprite_commit(index: int, sprite: BinSprite) -> void:
+	var new_sprite: BinSprite = sprite.duplicate()
+	sprite_block.set_sprite(index, new_sprite)
+
+
 func get_sprite_block() -> BinSpriteBlock:
 	match mode:
 		Mode.SPRITE_BLOCK:
@@ -164,7 +253,24 @@ func get_sprite_block() -> BinSpriteBlock:
 			return scriptable.sprites
 
 
-func set_sprite_array(array: Array[BinSprite], count: int) -> void:
+func redirect_cells(from: int, to: int, offset: int) -> void:
+	for cell: BinCell in scriptable.cells.cells:
+		if cell.sprite_index < from:
+			continue
+		
+		if cell.sprite_index <= to && offset < 0:
+			undo_redo.add_do_property(cell, "sprite_index", 0)
+		else:
+			undo_redo.add_do_property(
+				cell, "sprite_index", cell.sprite_index + offset
+			)
+		
+		undo_redo.add_undo_property(cell, "sprite_index", cell.sprite_index)
+
+
+func import_sprites(
+	array: Array[BinSprite], count: int, redirect: bool, from: int, to: int
+) -> void:
 	var action_text: String = TranslationServer.translate(
 		"ACTION_SPRITE_IMPORTER_IMPORT").format({
 			"count": count, "object": "",
@@ -172,19 +278,63 @@ func set_sprite_array(array: Array[BinSprite], count: int) -> void:
 	)
 	
 	undo_redo.create_action(action_text)
-	status_register_action(action_text)
 	
+	set_sprite_array(array)
+	
+	if redirect:
+		redirect_cells(from, to, count)
+	
+	status_register_action(action_text)
+	undo_redo.commit_action.call_deferred()
+
+
+func delete_sprites(from: int, to: int, redirect: bool) -> void:
+	var how_many: int = to - from + 1
+	var new_count: int = get_sprite_count() - how_many
+	
+	var action_text: String = tr("ACTION_SPRITE_EDIT_DELETE").format({
+		"count": how_many
+	})
+	
+	undo_redo.create_action(action_text)
+	
+	var new_array: Array[BinSprite]
+
+	for i: int in from:
+		new_array.append(sprite_block.get_sprite(i))
+	
+	for i: int in get_sprite_count() - to:
+		new_array.append(sprite_block.get_sprite(to + i))
+		
+	set_sprite_array(new_array)
+	
+	if mode != Mode.SCRIPTABLE:
+		undo_redo.commit_action()
+		return
+	
+	if redirect:
+		redirect_cells(from, to, from - to)
+			
+	else:
+		for cell: BinCell in scriptable.cells.cells:
+			if cell.sprite_index >= new_count:
+				undo_redo.add_do_property(cell, "sprite_index", cell.sprite_index - how_many)
+				undo_redo.add_undo_property(cell, "sprite_index", cell.sprite_index)
+	
+	status_register_action(action_text)
+	undo_redo.commit_action()
+
+
+func set_sprite_array(array: Array[BinSprite]) -> void:
 	var block: BinSpriteBlock = get_sprite_block()
 	
-	undo_redo.add_do_property(block, "sprites", array)
+	undo_redo.add_do_method(block.set_sprite_array.bind(array))
 	undo_redo.add_do_method(emit_signal.bind("sprite_range_changed"))
 	undo_redo.add_do_method(reload_sprite)
 	
-	undo_redo.add_undo_property(block, "sprites", block.sprites)
+	undo_redo.add_undo_method(block.set_sprite_array.bind(block.sprites))
 	undo_redo.add_undo_method(emit_signal.bind("sprite_range_changed"))
 	undo_redo.add_undo_method(reload_sprite)
-	
-	undo_redo.commit_action.call_deferred()
 
 
 func object_has_palettes() -> bool:

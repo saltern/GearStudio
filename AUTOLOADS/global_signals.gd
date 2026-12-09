@@ -20,7 +20,8 @@ signal progress_window_progress
 signal progress_window_finish
 
 signal sprite_importer_opened
-signal sprite_importer_finished
+signal sprite_exporter_opened
+signal sprite_deleter_opened
 
 
 func progress_show(text: String, count: int) -> void:
@@ -39,5 +40,9 @@ func sprite_importer_open(editor: SpriteEditor) -> void:
 	sprite_importer_opened.emit(editor)
 
 
-#func sprite_importer_finish(session: Session) -> void:
-	#sprite_importer_finished.emit.call_deferred(session)
+func sprite_exporter_open(editor: SpriteEditor) -> void:
+	sprite_exporter_opened.emit(editor)
+
+
+func sprite_deleter_open(editor: SpriteEditor) -> void:
+	sprite_deleter_opened.emit(editor)

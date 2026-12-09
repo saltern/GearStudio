@@ -49,7 +49,7 @@ func status_register_action(action_text: String) -> void:
 
 func set_sprite(new_sprite: BinSprite) -> void:
 	sprite = new_sprite
-	sprite_updated.emit()
+	#sprite_updated.emit()
 
 
 func get_palette() -> PackedByteArray:
@@ -291,11 +291,11 @@ func reorder_sprite() -> void:
 	
 	undo_redo.add_do_method(selection.restore_if_selected.bind(new_selection))
 	undo_redo.add_do_property(sprite, "pixels", new_pixels)
-	undo_redo.add_do_method(sprite.update_preview)
+	undo_redo.add_do_method(sprite.clear_preview)
 	
 	undo_redo.add_undo_method(selection.restore_if_selected.bind(old_selection))
 	undo_redo.add_undo_property(sprite, "pixels", old_pixels)
-	undo_redo.add_undo_method(sprite.update_preview)
+	undo_redo.add_undo_method(sprite.clear_preview)
 	
 	apply_palette(selection.get_reordered_colors())
 	undo_redo.commit_action()

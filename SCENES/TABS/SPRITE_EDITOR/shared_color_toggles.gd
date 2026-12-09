@@ -43,11 +43,13 @@ func _pressed() -> void:
 			undo_redo.add_do_method(sprite.toggle_clut)
 			undo_redo.add_undo_method(sprite.toggle_clut)
 
-	undo_redo.add_do_method(sprite.update_preview)
+	#undo_redo.add_do_method(sprite.update_preview)
+	undo_redo.add_do_method(sprite.clear_preview)
 	undo_redo.add_do_method(editor.notify_info_outdated)
 	undo_redo.add_do_method(editor.notify_preview_outdated)
 	
-	undo_redo.add_undo_method(sprite.update_preview)
+	#undo_redo.add_undo_method(sprite.update_preview)
+	undo_redo.add_undo_method(sprite.clear_preview)
 	undo_redo.add_undo_method(editor.notify_info_outdated)
 	undo_redo.add_undo_method(editor.notify_preview_outdated)
 	

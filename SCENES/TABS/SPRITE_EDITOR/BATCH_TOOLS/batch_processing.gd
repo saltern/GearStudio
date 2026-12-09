@@ -47,7 +47,6 @@ var task_count			: int
 
 
 func _ready() -> void:
-	super._ready()
 	visibility_changed.connect(on_display)
 	finished.connect(on_finished)
 
@@ -243,7 +242,7 @@ func create_threads(
 			p_flip_h, p_flip_v,
 			p_depth,
 			p_clut_setting, p_palette
-		), task_count, -1, true
+		), task_count, Settings.threads_max, Settings.threads_high_priority
 	)
 
 

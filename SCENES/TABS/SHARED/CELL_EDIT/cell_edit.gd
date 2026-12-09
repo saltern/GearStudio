@@ -88,6 +88,8 @@ func _ready() -> void:
 	if obj_data.has_palettes():
 		SessionData.palette_changed.connect(palette_set_session)
 	
+	obj_data.sprites.sprite_array_changed.connect(refresh_preview.bind(session_id))
+	
 	SessionData.sprite_reindexed.connect(on_sprite_reindexed)
 	SessionData.refresh_previews.connect(refresh_preview)
 	
@@ -991,7 +993,7 @@ func save_snapshot(cell_number: int, override_pal: PackedByteArray) -> void:
 	if not override_pal.is_empty():
 		pal = override_pal
 	else:
-		if obj_data.has("palettes"):
+		if obj_data.has_palettes():
 			pal = provider.palette.get_palette()
 		else:
 			pal = obj_data.get_sprite(cell.sprite_index).palette

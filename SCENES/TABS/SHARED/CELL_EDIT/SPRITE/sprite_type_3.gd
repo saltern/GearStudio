@@ -16,5 +16,5 @@ func cell_loaded(cell: BinCell) -> void:
 
 
 func select_check(box: BinBoxInfo) -> void:
-	if box.box_type == 3 or box.box_type == 6:
+	if box.is_region():
 		show()
