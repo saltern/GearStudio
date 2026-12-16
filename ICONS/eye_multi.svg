@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 6.3499999 6.35"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   sodipodi:docname="eye_multi.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title7">An open eye with four dots below</title>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="22.627417"
+     inkscape:cx="12.529048"
+     inkscape:cy="14.385204"
+     inkscape:window-width="1920"
+     inkscape:window-height="1054"
+     inkscape:window-x="-4"
+     inkscape:window-y="-4"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="0.26458333"
+       spacingy="0.26458334"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="1"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="path2"
+       style="fill:none;fill-opacity:1;stroke:#e0e0e0;stroke-width:0.529167;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="m 3.1749999,0.79375004 c -1.8520833,0 -2.64583327,1.58750006 -2.64583327,1.58750006 0,0 0.79374997,1.5875001 2.64583327,1.5875001 1.8520832,0 2.6458332,-1.5875001 2.6458332,-1.5875001 0,0 -0.79375,-1.58750006 -2.6458332,-1.58750006 z"
+       sodipodi:nodetypes="scscs" />
+    <path
+       id="path3"
+       style="fill:#e0e0e0;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.596249;stroke-dasharray:none;stroke-opacity:1"
+       d="M 3.1749999,0.79375004 A 1.190625,1.1906252 0 0 0 1.9843749,1.9843751 1.190625,1.1906252 0 0 0 3.1749999,3.1750001 1.190625,1.1906252 0 0 0 4.365625,1.9843751 1.190625,1.1906252 0 0 0 3.1749999,0.79375004 Z M 3.5842773,1.3642578 a 0.39687494,0.39687503 0 0 1 0.396875,0.396875 0.39687494,0.39687503 0 0 1 -0.396875,0.396875 0.39687494,0.39687503 0 0 1 -0.3968751,-0.396875 0.39687494,0.39687503 0 0 1 0.3968751,-0.396875 z" />
+    <rect
+       style="fill:#e0e0e0;fill-rule:evenodd;stroke-width:0.529167;fill-opacity:1"
+       id="rect1"
+       width="1.0583333"
+       height="1.0583334"
+       x="0.26458332"
+       y="4.7625003" />
+    <rect
+       style="fill:#e0e0e0;fill-rule:evenodd;stroke-width:0.529167;fill-opacity:1"
+       id="rect2"
+       width="1.0583333"
+       height="1.0583334"
+       x="1.8520832"
+       y="4.7625003" />
+    <rect
+       style="fill:#e0e0e0;fill-rule:evenodd;stroke-width:0.529167;fill-opacity:1"
+       id="rect3"
+       width="1.0583333"
+       height="1.0583334"
+       x="3.4395831"
+       y="4.7625003" />
+    <rect
+       style="fill:#e0e0e0;fill-rule:evenodd;stroke-width:0.529167;fill-opacity:1"
+       id="rect4"
+       width="1.0583333"
+       height="1.0583334"
+       x="5.0270834"
+       y="4.7625003" />
+  </g>
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>An open eye with four dots below</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

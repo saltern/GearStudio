@@ -94,25 +94,24 @@ func create_tab(session: Session) -> void:
 	var new_tab: Control = session_scene.instantiate()
 	new_tab.initialize(session)
 	
-	var names: PackedStringArray = get_new_tab_name(session.path)
-	new_tab.base_name = names[0]
+	var tab_name: String = get_new_tab_name(session.path)
+	new_tab.base_name = tab_name
 	
 	add_child(new_tab)
-	set_tab_title(get_tab_count() - 1, names[1])
+	set_tab_title(get_tab_count() - 1, tab_name)
+	set_tab_tooltip(get_tab_count() - 1, session.path)
 	
 	GlobalSignals.progress_finish()
 	Status.set_status(tr("STATUS_LOAD_COMPLETE").format({path=session.path}))
+	
+	DisplayServer.window_request_attention()
+	
+	await get_tree().create_timer(1.0).timeout
 	#GlobalSignals.editors_created.emit()
 
 
-func get_new_tab_name(path: String) -> PackedStringArray:
-	var base_name: String = path.get_file()
-	
-	#var pretty_name: String = tr("TAB_BASE_NAME").format(
-		#{id=get_child_count(), name=base_name}
-	#)
-	
-	return [base_name, base_name]
+func get_new_tab_name(path: String) -> String:
+	return path.get_file()
 
 
 func on_tab_changed(new_tab: int) -> void:

@@ -118,15 +118,19 @@ const IMAGE_FORMAT			: Image.Format = Image.Format.FORMAT_L8
 
 @export var texture_width	: int:
 	get:
-		return 2 ** texture_width_raw
-	set(value):
-		texture_width_raw = value#get_texture_size(value)
+		return 2 ** get_texture_size(width)
+	#get:
+	#	return 2 ** texture_width_raw
+	#set(value):
+	#	texture_width_raw = value#get_texture_size(value)
 		
 @export var texture_height	: int:
 	get:
-		return 2 ** texture_height_raw
-	set(value):
-		texture_height_raw = value#get_texture_size(value)
+		return 2 ** get_texture_size(height)
+	#get:
+	#	return 2 ** texture_height_raw
+	#set(value):
+	#	texture_height_raw = value#get_texture_size(value)
 
 const COMPRESSION: FileAccess.CompressionMode = FileAccess.COMPRESSION_FASTLZ
 
@@ -224,21 +228,21 @@ var palette_serialization	: PackedByteArray:
 	set(value):
 		return
 
-var image_rgb		: Image:
-	get:
-		return Image.create_from_data(
-			width, height, IMAGE_MIPMAPS, IMAGE_FORMAT,
-			SpriteTransformer.get_rgb_pixels(pixels_true, palette)
-		)
-	
-	set(value):
-		return
+#var image_rgb		: Image:
+#	get:
+#		return Image.create_from_data(
+#			width, height, IMAGE_MIPMAPS, IMAGE_FORMAT,
+#			SpriteTransformer.get_rgb_pixels(pixels_true, palette)
+#		)
+#	
+#	set(value):
+#		return
 
-var texture_rgb		: ImageTexture:
-	get:
-		return ImageTexture.create_from_image(image_rgb)
-	set(value):
-		return
+#var texture_rgb		: ImageTexture:
+#	get:
+#		return ImageTexture.create_from_image(image_rgb)
+#	set(value):
+#		return
 
 
 static func identify(bin_data: PackedByteArray, is_big_endian: bool) -> bool:
@@ -368,8 +372,8 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 		height = stream.get_u16()
 
 		# Texture size
-		texture_width = width
-		texture_height = height
+		texture_width = get_texture_size(width)
+		texture_height = get_texture_size(height)
 
 		# Hash, palette
 		pal_size = COLOR_SIZE * pow(2, bit_depth)
@@ -415,8 +419,11 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 		bit_depth = stream.get_u16()
 		width = stream.get_u16()
 		height = stream.get_u16()
-		texture_width = stream.get_u16()#width
-		texture_height = stream.get_u16()#height
+		
+		stream.seek(stream.get_position() + 0x04)
+		texture_width = get_texture_size(width)
+		texture_height = get_texture_size(height)
+		
 		id_hash = stream.get_u16()
 
 		pal_size = COLOR_SIZE * pow(2, bit_depth)
@@ -548,8 +555,8 @@ static func init_from_import_data(import_data: ImportData) -> BinSprite:
 	sprite.bit_depth = import_data.bit_depth
 	sprite.width = import_data.width
 	sprite.height = import_data.height
-	sprite.texture_width = sprite.width
-	sprite.texture_height = sprite.height
+	sprite.texture_width = get_texture_size(sprite.width)
+	sprite.texture_height = get_texture_size(sprite.height)
 	sprite.id_hash = hash(import_data.pixels)
 	sprite.manual_hash = false
 	sprite.palette = import_data.palette
@@ -598,9 +605,9 @@ static func load_from_bin(path: String, with_palette: bool) -> BinSprite:
 
 func clear_preview() -> void:
 	image = null
-	image_rgb = null
+	#image_rgb = null
 	texture = null
-	texture_rgb = null
+	#texture_rgb = null
 
 
 func get_image() -> Image:
@@ -616,8 +623,8 @@ func get_texture_true() -> ImageTexture:
 	return texture_true
 
 
-func get_texture_rgb() -> ImageTexture:
-	return texture_rgb 
+#func get_texture_rgb() -> ImageTexture:
+#	return texture_rgb 
 
 
 func convert_as_rgb() -> void:

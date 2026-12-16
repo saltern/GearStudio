@@ -5,6 +5,8 @@ const MAX_PAN	: int = 1500
 
 var old_size: Vector2
 
+var cycle: int = 0
+
 
 func _ready() -> void:
 	center_view()
@@ -27,7 +29,7 @@ func _process(_delta: float) -> void:
 # Keep center point on window resize
 func on_resize() -> void:
 	var new_size: Vector2 = get_parent().size
-	position += (new_size - old_size) / 2
+	position += round((new_size - old_size) / 2.00)
 	old_size = new_size
 
 

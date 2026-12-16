@@ -5,9 +5,10 @@ signal session_id_changed
 var session: Session
 var session_id: int
 
-@export var TabSpriteEdit: PackedScene
+#@export var TabSpriteEdit: PackedScene
 @export var TabSpriteEditor: PackedScene
 @export var TabCellEdit: PackedScene
+@export var TabCellEditor: PackedScene
 @export var TabScriptEdit: PackedScene
 @export var TabScriptEditCode: PackedScene
 @export var TabPaletteEdit: PackedScene
@@ -80,12 +81,10 @@ func get_sprite_editor(object: BinObject) -> SpriteEditor:
 	return sprite_editor
 
 
-func get_cell_editor(object: BinScriptable) -> CellEdit:
-	var cell_edit: CellEdit = TabCellEdit.instantiate()
-	session_id_changed.connect(cell_edit.set_session_id)
-	cell_edit.session_id = session_id
-	cell_edit.obj_data = object
-	return cell_edit
+func get_cell_editor(object: BinScriptable) -> CellEditor:
+	var cell_editor: CellEditor = TabCellEditor.instantiate()
+	cell_editor.initialize(session, object)
+	return cell_editor
 
 
 func get_script_editor(object: BinScriptable) -> ScriptEdit:

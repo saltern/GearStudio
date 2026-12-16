@@ -17,6 +17,9 @@ signal origin_type_changed
 signal onion_color_changed
 signal guide_color_changed
 
+# Boxes
+signal box_color_changed
+
 # Sprites
 signal sprite_bounds_color_changed
 
@@ -561,6 +564,8 @@ func set_box_color(type: BoxType, color: Color) -> void:
 	
 	if type == BoxType.HITBOX:
 		box_colors[BoxType.HITBOX_ALT] = color
+	
+	box_color_changed.emit()
 #endregion
 
 
@@ -574,6 +579,24 @@ func set_palette_gradient_reindex(enabled: bool) -> void:
 #endregion
 
 #endregion
+
+
+func get_box_color(box: BinBoxInfo) -> Color:
+	match box.type:
+		BinBoxInfo.Type.HITBOX_ALT, BinBoxInfo.Type.HITBOX:
+			return box_colors[BoxType.HITBOX]
+		BinBoxInfo.Type.HURTBOX:
+			return box_colors[BoxType.HURTBOX]
+		BinBoxInfo.Type.REGION_BACK:
+			return box_colors[BoxType.REGION_B]
+		BinBoxInfo.Type.COLLISION_EXTEND:
+			return box_colors[BoxType.COLLISION_EXTEND]
+		BinBoxInfo.Type.SPECIAL:
+			return box_colors[BoxType.SPAWN]
+		BinBoxInfo.Type.REGION_FRONT:
+			return box_colors[BoxType.REGION_F]
+		_:
+			return box_colors[BoxType.UNKNOWN]
 
 
 func get_origin_texture(index: int = -1) -> Texture2D:

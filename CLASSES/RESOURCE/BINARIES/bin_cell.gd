@@ -1,5 +1,6 @@
 class_name BinCell extends BinObject
 
+const BASE_SPRITE_OFFSET: Vector2i = Vector2i(-128, -128)
 const SIZE: int = 0x10
 
 var boxes: Array[BinBoxInfo]
@@ -73,6 +74,7 @@ func rebuild_sprite(sprite: BinSprite, visual_1: bool) -> Array[CropInfo]:
 		var single_crop: CropInfo = CropInfo.new()
 		single_crop.x = 0
 		single_crop.y = 0
+		single_crop.image = sprite.get_image()
 		single_crop.texture = sprite.get_texture()
 		return [single_crop]
 	

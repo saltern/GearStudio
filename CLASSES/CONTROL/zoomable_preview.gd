@@ -1,5 +1,7 @@
 class_name ZoomablePreview extends PanelContainer
 
+signal zoom_changed
+
 @export var disable_zoom: bool = false
 @export var transform: PreviewTransform
 
@@ -20,12 +22,12 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
-func _input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	
-	if not has_mouse:
-		return
+	#if not has_mouse:
+	#	return
 	
 	if Input.is_action_just_pressed("preview_pan"):
 		grab_focus.call_deferred()
@@ -38,14 +40,17 @@ func _input(event: InputEvent) -> void:
 		mouse_default_cursor_shape = Control.CURSOR_ARROW
 		return
 	
-	if Input.is_action_just_pressed("preview_zoom_in"):
+	if Input.is_action_just_pressed("preview_zoom_in") and event.is_pressed():
 		grab_focus.call_deferred()
 		transform.zoom_in()
+		zoom_changed.emit(transform.scale.x)
+		print("Zoom in call")
 		return
 	
-	if Input.is_action_just_pressed("preview_zoom_out"):
+	if Input.is_action_just_pressed("preview_zoom_out") and event.is_pressed():
 		grab_focus.call_deferred()
 		transform.zoom_out()
+		zoom_changed.emit(transform.scale.x)
 		return
 	
 	if event is InputEventMouseMotion:
@@ -65,37 +70,6 @@ func on_mouse_entered() -> void:
 
 func on_mouse_exited() -> void:
 	has_mouse = false
-
-
-func handle_zoom_pan(event: InputEventMouseButton) -> bool:
-	match event.button_index:
-		MOUSE_BUTTON_WHEEL_UP:
-			if disable_zoom:
-				return false
-			
-			if event.pressed && event.is_command_or_control_pressed():
-				transform.zoom_in()
-				get_viewport().set_input_as_handled()
-				return true
-	
-		MOUSE_BUTTON_WHEEL_DOWN:
-			if disable_zoom:
-				return false
-			
-			if event.pressed && event.is_command_or_control_pressed():
-				transform.zoom_out()
-				get_viewport().set_input_as_handled()
-				return true
-		
-		MOUSE_BUTTON_RIGHT:
-			if event.pressed:
-				panning = true
-				return true
-			else:
-				panning = false
-				return true
-	
-	return false
 
 
 func handle_pan_drag(event: InputEventMouseMotion) -> bool:

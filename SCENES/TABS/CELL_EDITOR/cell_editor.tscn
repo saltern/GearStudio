@@ -1,0 +1,753 @@
+[gd_scene format=3 uid="uid://c00iqoommbgow"]
+
+[ext_resource type="Script" uid="uid://dkgjcg6lhn1w2" path="res://SCENES/TABS/CELL_EDITOR/cell_editor.gd" id="1_pfrei"]
+[ext_resource type="Script" uid="uid://ojsjmxp21twu" path="res://CLASSES/CONTROL/class_stepping_spinbox.gd" id="2_2qkku"]
+[ext_resource type="Script" uid="uid://cfp1f4hxglp8h" path="res://SCENES/TABS/CELL_EDITOR/cell_index.gd" id="2_cctu1"]
+[ext_resource type="Script" uid="uid://cmw6oxl874a7k" path="res://SCENES/TABS/CELL_EDITOR/sprite_index.gd" id="3_hxljt"]
+[ext_resource type="Texture2D" uid="uid://byshg4k387mm5" path="res://ICONS/arrow_left.svg" id="3_ky27w"]
+[ext_resource type="Texture2D" uid="uid://7wmhqtwamyee" path="res://ICONS/new_left.svg" id="4_5ol3w"]
+[ext_resource type="Script" uid="uid://bv55m7m2123u6" path="res://SCENES/TABS/SHARED/preview_transform.gd" id="4_6vujs"]
+[ext_resource type="Texture2D" uid="uid://cald4jvk0kkic" path="res://ICONS/arrow_up.svg" id="4_ogk6j"]
+[ext_resource type="Script" uid="uid://faba5x5lqnhs" path="res://SCENES/TABS/CELL_EDITOR/sprite_offset.gd" id="4_wkaqx"]
+[ext_resource type="Texture2D" uid="uid://bhpambb4juss6" path="res://ICONS/arrow_down.svg" id="5_0mql1"]
+[ext_resource type="Script" uid="uid://c78eje3ekheev" path="res://SCENES/TABS/SHARED/background_color_a.gd" id="5_3ugec"]
+[ext_resource type="Texture2D" uid="uid://d20u5ru5u3txy" path="res://ICONS/arrow_right.svg" id="6_2vn26"]
+[ext_resource type="Texture2D" uid="uid://dfc7v03wdioc2" path="res://GRAPHICS/CHECKERBOARD.PNG" id="6_ky27w"]
+[ext_resource type="Texture2D" uid="uid://mtgfsjtan4rb" path="res://ICONS/new_right.svg" id="6_nw5dw"]
+[ext_resource type="Texture2D" uid="uid://ccctjueicpo02" path="res://ICONS/eye_open.svg" id="7_2vn26"]
+[ext_resource type="Script" uid="uid://dmqkk7bxie8g7" path="res://SCENES/TABS/SHARED/background_color_b.gd" id="7_ogk6j"]
+[ext_resource type="Shader" uid="uid://c743r4eni6m2r" path="res://MATERIALS/palette.gdshader" id="8_0mql1"]
+[ext_resource type="Script" uid="uid://c6rgb3ngdxa2m" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/display_toggle.gd" id="8_bduuh"]
+[ext_resource type="Script" uid="uid://b1sa2xlb1v8w3" path="res://SCENES/TABS/SPRITE_EDITOR/sprite_display.gd" id="9_2vn26"]
+[ext_resource type="Texture2D" uid="uid://bdqplu6ec5fte" path="res://ICONS/edit.svg" id="9_b3e5k"]
+[ext_resource type="Texture2D" uid="uid://cubcj2xwkkhgp" path="res://ICONS/eye_closed.svg" id="9_bduuh"]
+[ext_resource type="Texture2D" uid="uid://b0oprk8vqk1sc" path="res://ICONS/clipboard_left.svg" id="9_pvnfc"]
+[ext_resource type="Texture2D" uid="uid://b41cc5s7weyuh" path="res://ICONS/lock_closed.svg" id="10_bduuh"]
+[ext_resource type="Texture2D" uid="uid://bavm6mivw0it5" path="res://ICONS/options.svg" id="10_sxqaj"]
+[ext_resource type="Script" uid="uid://da5dq3iutv5bi" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/edit_toggle.gd" id="11_b3e5k"]
+[ext_resource type="Script" uid="uid://dkkgkoe4t3y1p" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/display_types.gd" id="11_ytjhc"]
+[ext_resource type="Texture2D" uid="uid://7o6heu1m5xpk" path="res://ICONS/lock_open.svg" id="12_b3e5k"]
+[ext_resource type="Texture2D" uid="uid://fd18dydlbond" path="res://ICONS/clipboard_right.svg" id="12_gwhfa"]
+[ext_resource type="Texture2D" uid="uid://c0jojxdw428ed" path="res://ICONS/pin_off.svg" id="14_dcp5o"]
+[ext_resource type="Script" uid="uid://bm00gs51cm2mh" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/draw_toggle.gd" id="14_nuqoi"]
+[ext_resource type="Texture2D" uid="uid://bnr5mkhl5ghgh" path="res://ICONS/copy.svg" id="15_nuqoi"]
+[ext_resource type="Texture2D" uid="uid://b26ndog68sdw3" path="res://ICONS/clipboard.svg" id="16_1gdvu"]
+[ext_resource type="Script" uid="uid://spssgfolemk3" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/pin_toggle.gd" id="16_11bsx"]
+[ext_resource type="Texture2D" uid="uid://rd6ydtspghqt" path="res://ICONS/cross.svg" id="17_11bsx"]
+[ext_resource type="Script" uid="uid://cpl0wibx8i8ho" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/paste.gd" id="19_11bsx"]
+[ext_resource type="Script" uid="uid://6rjfvan853y4" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/copy.gd" id="20_jhuur"]
+[ext_resource type="Script" uid="uid://cr0gqt4c8f4iw" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/delete.gd" id="21_pwipv"]
+[ext_resource type="Script" uid="uid://dsiyehll2wkgi" path="res://SCENES/TABS/CELL_EDITOR/preview.gd" id="32_f0pfa"]
+[ext_resource type="Script" uid="uid://7a75nb1jydvb" path="res://SCENES/TABS/CELL_EDITOR/box_parent.gd" id="39_oobsf"]
+[ext_resource type="Texture2D" uid="uid://bvsr403g04j8j" path="res://GRAPHICS/RESIZER.PNG" id="40_f0pfa"]
+[ext_resource type="Script" uid="uid://d0deravnbt7mf" path="res://SCENES/TABS/CELL_EDITOR/BOXES/editable_box_resizer.gd" id="41_cxeet"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2qkku"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ytjhc"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b3e5k"]
+bg_color = Color(0.25098, 0.313726, 0.156863, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_t31e7"]
+blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nch0p"]
+resource_local_to_scene = true
+shader = ExtResource("8_0mql1")
+shader_parameter/alpha_double = true
+shader_parameter/alpha_halve = false
+shader_parameter/alpha_opaque = false
+shader_parameter/as_rgb = false
+shader_parameter/reindex_pixels = false
+shader_parameter/reindex_palette = false
+shader_parameter/is_depth_4 = false
+shader_parameter/is_depth_8 = false
+shader_parameter/force_depth_4 = false
+shader_parameter/force_depth_8 = false
+shader_parameter/half_clut = false
+shader_parameter/hover_index = -1
+shader_parameter/selecting_min = -1
+shader_parameter/selecting_max = -1
+shader_parameter/palette = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/palette_as_rgb = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="CELL_EDIT_TITLE" type="MarginContainer" unique_id=172921086 node_paths=PackedStringArray("preview")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pfrei")
+preview = NodePath("editor/content/preview/borders/clipper")
+
+[node name="editor" type="VBoxContainer" parent="." unique_id=1928911468]
+layout_mode = 2
+
+[node name="menu" type="MenuBar" parent="editor" unique_id=1860129344]
+layout_mode = 2
+
+[node name="Cells" type="PopupMenu" parent="editor/menu" unique_id=199446275]
+
+[node name="View" type="PopupMenu" parent="editor/menu" unique_id=266808794]
+
+[node name="Tools" type="PopupMenu" parent="editor/menu" unique_id=305688661]
+
+[node name="content" type="HBoxContainer" parent="editor" unique_id=1717287030]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="control_panel" type="VBoxContainer" parent="editor/content" unique_id=1391082817]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="selectors" type="VBoxContainer" parent="editor/content/control_panel" unique_id=732601015]
+layout_mode = 2
+
+[node name="separator_0" type="HSeparator" parent="editor/content/control_panel/selectors" unique_id=1941341680]
+layout_mode = 2
+
+[node name="toolbar" type="HBoxContainer" parent="editor/content/control_panel/selectors" unique_id=1565666451]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="delete" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=850889950]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_DELETE_TOOLTIP"
+icon = ExtResource("17_11bsx")
+icon_alignment = 1
+
+[node name="new_before" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=2105827512]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_NEW_BEFORE_TOOLTIP"
+icon = ExtResource("4_5ol3w")
+icon_alignment = 1
+
+[node name="new_after" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=1866577476]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_NEW_AFTER_TOOLTIP"
+icon = ExtResource("6_nw5dw")
+icon_alignment = 1
+
+[node name="copy" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=77910167]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_COPY_TOOLTIP"
+icon = ExtResource("15_nuqoi")
+icon_alignment = 1
+
+[node name="paste_before" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=1415753823]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_PASTE_BEFORE_TOOLTIP"
+icon = ExtResource("9_pvnfc")
+icon_alignment = 1
+
+[node name="paste" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=238592964]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_PASTE_TOOLTIP"
+icon = ExtResource("16_1gdvu")
+icon_alignment = 1
+
+[node name="paste_after" type="Button" parent="editor/content/control_panel/selectors/toolbar" unique_id=2050662866]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_PASTE_AFTER_TOOLTIP"
+icon = ExtResource("12_gwhfa")
+icon_alignment = 1
+
+[node name="separator_1" type="HSeparator" parent="editor/content/control_panel/selectors" unique_id=2000006257]
+layout_mode = 2
+
+[node name="cell_index" type="HBoxContainer" parent="editor/content/control_panel/selectors" unique_id=1850360240]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/selectors/cell_index" unique_id=404693162]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_CELL_INDEX_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_CELL_INDEX"
+vertical_alignment = 1
+
+[node name="value" type="SpinBox" parent="editor/content/control_panel/selectors/cell_index" unique_id=1677305141]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+script = ExtResource("2_cctu1")
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="separator_2" type="HSeparator" parent="editor/content/control_panel/selectors" unique_id=1894963835]
+layout_mode = 2
+
+[node name="editors" type="ScrollContainer" parent="editor/content/control_panel" unique_id=1156098509]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="content" type="VBoxContainer" parent="editor/content/control_panel/editors" unique_id=1962509202]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="sprite" type="FoldableContainer" parent="editor/content/control_panel/editors/content" unique_id=1248875326]
+layout_mode = 2
+size_flags_horizontal = 3
+title = "<LOC!> Sprite"
+
+[node name="content" type="VBoxContainer" parent="editor/content/control_panel/editors/content/sprite" unique_id=2021292124]
+layout_mode = 2
+
+[node name="sprite_index" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content" unique_id=1977841159]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/sprite/content/sprite_index" unique_id=1762915572]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+text = "<LOC!> Sprite #"
+vertical_alignment = 1
+
+[node name="value" type="SpinBox" parent="editor/content/control_panel/editors/content/sprite/content/sprite_index" unique_id=172971409]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+script = ExtResource("3_hxljt")
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="offset_controls_a" type="VBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content" unique_id=1289198794]
+layout_mode = 2
+
+[node name="x_offset" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a" unique_id=421232191]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a/x_offset" unique_id=1186215107]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_SPRITE_INFO_OFFSET_X_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_SPRITE_INFO_OFFSET_X"
+vertical_alignment = 1
+
+[node name="value" type="SpinBox" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a/x_offset" unique_id=210789941]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -32768.0
+max_value = 32767.0
+alignment = 2
+script = ExtResource("4_wkaqx")
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="y_offset" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a" unique_id=599430421]
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a/y_offset" unique_id=1334001721]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_SPRITE_INFO_OFFSET_Y_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_SPRITE_INFO_OFFSET_Y"
+vertical_alignment = 1
+
+[node name="value" type="SpinBox" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_a/y_offset" unique_id=781682944]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -32768.0
+max_value = 32767.0
+alignment = 2
+script = ExtResource("4_wkaqx")
+axis = 1
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="offset_controls_b" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content" unique_id=1318018523]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="titles" type="VBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b" unique_id=1367264408]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="x" type="Label" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/titles" unique_id=1613972777]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+text = "<LOC!> X offset"
+vertical_alignment = 1
+
+[node name="y" type="Label" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/titles" unique_id=1035007152]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+text = "<LOC!> Y offset"
+vertical_alignment = 1
+
+[node name="values" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b" unique_id=92240648]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="spinboxes" type="VBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values" unique_id=1544334810]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="x" type="SpinBox" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values/spinboxes" unique_id=1352630714]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/field_and_buttons_separation = 0
+theme_override_constants/buttons_width = 0
+theme_override_icons/up = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_hover = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_pressed = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_disabled = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_hover = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_pressed = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_disabled = SubResource("PlaceholderTexture2D_2qkku")
+alignment = 2
+script = ExtResource("2_2qkku")
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="y" type="SpinBox" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values/spinboxes" unique_id=1567242734]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/field_and_buttons_separation = 0
+theme_override_constants/buttons_width = 0
+theme_override_icons/up = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_hover = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_pressed = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/up_disabled = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_hover = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_pressed = SubResource("PlaceholderTexture2D_2qkku")
+theme_override_icons/down_disabled = SubResource("PlaceholderTexture2D_2qkku")
+alignment = 2
+script = ExtResource("2_2qkku")
+metadata/_custom_type_script = "uid://ojsjmxp21twu"
+
+[node name="left" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values" unique_id=1670917949]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("3_ky27w")
+flat = true
+
+[node name="y_buttons" type="VBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values" unique_id=194319824]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="up" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values/y_buttons" unique_id=349320284]
+layout_mode = 2
+size_flags_vertical = 2
+icon = ExtResource("4_ogk6j")
+flat = true
+
+[node name="down" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values/y_buttons" unique_id=1861984981]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+icon = ExtResource("5_0mql1")
+flat = true
+
+[node name="right" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/offset_controls_b/values" unique_id=674157418]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+icon = ExtResource("6_2vn26")
+flat = true
+
+[node name="boxes" type="FoldableContainer" parent="editor/content/control_panel/editors/content" unique_id=147416750]
+layout_mode = 2
+size_flags_horizontal = 3
+title = "CELL_EDIT_BOXES_TITLE"
+
+[node name="content" type="VBoxContainer" parent="editor/content/control_panel/editors/content/boxes" unique_id=1677190764]
+layout_mode = 2
+
+[node name="tools" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=2058377136]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="view" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=862192158]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+icon = ExtResource("7_2vn26")
+icon_alignment = 1
+script = ExtResource("8_bduuh")
+icon_on = ExtResource("7_2vn26")
+icon_off = ExtResource("9_bduuh")
+
+[node name="types" type="MenuButton" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=64668253]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_BOXES_TYPES_DROPDOWN_TOOLTIP"
+icon = ExtResource("10_sxqaj")
+flat = false
+icon_alignment = 1
+script = ExtResource("11_ytjhc")
+
+[node name="edit" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=816839184]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+icon = ExtResource("10_bduuh")
+icon_alignment = 1
+script = ExtResource("11_b3e5k")
+icon_on = ExtResource("12_b3e5k")
+icon_off = ExtResource("10_bduuh")
+
+[node name="draw" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=487515884]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+icon = ExtResource("9_b3e5k")
+icon_alignment = 1
+script = ExtResource("14_nuqoi")
+
+[node name="pin" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=374156339 node_paths=PackedStringArray("button_edit")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+toggle_mode = true
+icon = ExtResource("14_dcp5o")
+icon_alignment = 1
+script = ExtResource("16_11bsx")
+button_edit = NodePath("../edit")
+
+[node name="copy" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=1473593363]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("15_nuqoi")
+icon_alignment = 1
+script = ExtResource("20_jhuur")
+
+[node name="paste" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=742898758]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("16_1gdvu")
+icon_alignment = 1
+script = ExtResource("19_11bsx")
+
+[node name="delete" type="Button" parent="editor/content/control_panel/editors/content/boxes/content/tools" unique_id=493879730]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("17_11bsx")
+icon_alignment = 1
+script = ExtResource("21_pwipv")
+
+[node name="separator" type="HSeparator" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=847704242]
+layout_mode = 2
+
+[node name="box_list" type="ItemList" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=1609074618]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ytjhc")
+
+[node name="type" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=572248221]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/type" unique_id=796582721]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_BOXES_TYPE_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_TYPE"
+vertical_alignment = 1
+
+[node name="values" type="MenuButton" parent="editor/content/control_panel/editors/content/boxes/content/type" unique_id=393861149]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="offset_x" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=1443673592]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/offset_x" unique_id=1744894946]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_BOXES_OFFSET_X_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_OFFSET_X"
+vertical_alignment = 1
+
+[node name="offset_y" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=1481180218]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/offset_y" unique_id=1126944844]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "CELL_EDIT_BOXES_OFFSET_Y_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_OFFSET_Y"
+vertical_alignment = 1
+
+[node name="width" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=616169637]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/width" unique_id=683277591]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tooltip_text = "CELL_EDIT_BOXES_WIDTH_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_WIDTH"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="height" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=365051714]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/height" unique_id=1549242721]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tooltip_text = "CELL_EDIT_BOXES_HEIGHT_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_HEIGHT"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="region_x" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=1338039084]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/region_x" unique_id=28224400]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tooltip_text = "CELL_EDIT_BOXES_REGION_X_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_REGION_X"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="region_y" type="HBoxContainer" parent="editor/content/control_panel/editors/content/boxes/content" unique_id=36790806]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="title" type="Label" parent="editor/content/control_panel/editors/content/boxes/content/region_y" unique_id=1733403681]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+tooltip_text = "CELL_EDIT_BOXES_REGION_Y_TOOLTIP"
+mouse_filter = 0
+text = "CELL_EDIT_BOXES_REGION_Y"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="separator" type="VSeparator" parent="editor/content" unique_id=1701315265]
+layout_mode = 2
+
+[node name="preview" type="VBoxContainer" parent="editor/content" unique_id=1271039315]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="borders" type="PanelContainer" parent="editor/content/preview" unique_id=456577833]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_b3e5k")
+metadata/_edit_lock_ = true
+
+[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=321732180 node_paths=PackedStringArray("transform")]
+clip_contents = true
+layout_mode = 2
+script = ExtResource("32_f0pfa")
+transform = NodePath("transform")
+metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
+metadata/_edit_lock_ = true
+
+[node name="transform" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=1258180024]
+material = SubResource("CanvasItemMaterial_t31e7")
+position = Vector2(471, 335)
+script = ExtResource("4_6vujs")
+metadata/_custom_type_script = "uid://bv55m7m2123u6"
+
+[node name="background_a" type="ColorRect" parent="editor/content/preview/borders/clipper/transform" unique_id=185297871]
+texture_filter = 1
+custom_minimum_size = Vector2(3000, 3000)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.376471, 0.376471, 0.376471, 1)
+script = ExtResource("5_3ugec")
+metadata/_edit_lock_ = true
+
+[node name="background_b" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/background_a" unique_id=1104853023]
+modulate = Color(0.25098, 0.25098, 0.25098, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_ky27w")
+stretch_mode = 1
+script = ExtResource("7_ogk6j")
+metadata/_edit_lock_ = true
+
+[node name="guide" type="ColorRect" parent="editor/content/preview/borders/clipper/transform" unique_id=117176590]
+modulate = Color(1, 1, 1, 0.313726)
+custom_minimum_size = Vector2(1, 4000)
+offset_top = -2000.0
+offset_right = 1.0
+offset_bottom = 2000.0
+mouse_filter = 2
+
+[node name="guide_horz" type="ColorRect" parent="editor/content/preview/borders/clipper/transform/guide" unique_id=1608865095]
+show_behind_parent = true
+custom_minimum_size = Vector2(2000, 1)
+layout_mode = 0
+offset_left = -2000.0
+offset_top = 2000.0
+offset_right = 2000.0
+offset_bottom = 2001.0
+mouse_filter = 2
+
+[node name="sprite" type="TextureRect" parent="editor/content/preview/borders/clipper/transform" unique_id=1770049434]
+texture_filter = 1
+material = SubResource("ShaderMaterial_nch0p")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+mouse_filter = 2
+stretch_mode = 2
+script = ExtResource("9_2vn26")
+metadata/_custom_type_script = "uid://b1sa2xlb1v8w3"
+
+[node name="box_parent" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=278507988]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("39_oobsf")
+
+[node name="resizers" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=14623346]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="resizer_7" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=248205706]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_8" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1823388699]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_9" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1061406258]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_4" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1960226657]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_6" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1237134029]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_1" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=576838242]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_2" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1562020577]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"
+
+[node name="resizer_3" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=77648600]
+layout_mode = 0
+offset_right = 12.0
+offset_bottom = 12.0
+texture = ExtResource("40_f0pfa")
+script = ExtResource("41_cxeet")
+metadata/_custom_type_script = "uid://d0deravnbt7mf"

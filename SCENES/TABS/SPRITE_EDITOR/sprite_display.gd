@@ -9,8 +9,10 @@ signal sprite_block_set
 
 var session: Session
 var object: BinObject
+var scriptable: BinScriptable
 var sprite_block: BinSpriteBlock
 var sprite: BinSprite
+var cell: BinCell
 
 var reindex_pixels: bool = false
 var reindex_palette: bool = false
@@ -46,6 +48,11 @@ func _ready() -> void:
 		owner.sprite_forced.connect(set_sprite)
 		selection.selection_changed.connect(show_selection)
 	
+	if owner is CellEditor:
+		owner.preview_outdated.connect(reload_cell)
+		owner.cell_changed.connect(load_cell)
+		scriptable = object
+	
 	set_sprite(0)
 
 
@@ -76,7 +83,6 @@ func set_sprite(index: int) -> void:
 
 
 func set_reindex_pixels(enabled: bool) -> void:
-	print("Pixel reindexing: %s" % enabled)
 	reindex_pixels = enabled
 	check_reindex()
 
@@ -187,3 +193,54 @@ func check_bpp() -> void:
 	shader.set_shader_parameter(
 		"is_depth_8", sprite.bit_depth == BinSprite.DEPTH_8
 	)
+
+
+func load_cell(_index: int, new_cell: BinCell) -> void:
+	cell = new_cell
+	sprite = scriptable.get_sprite(cell.sprite_index)
+	
+	var crop_list: Array[CropInfo] = cell.rebuild_sprite(
+		scriptable.get_sprite(cell.sprite_index), false
+	)
+	
+	var min_x: int = 0xFFFF
+	var min_y: int = 0xFFFF
+	
+	var width: int = 0
+	var height: int = 0
+	
+	# Get full size
+	for crop: CropInfo in crop_list:
+		min_x = mini(min_x, crop.x)
+		min_y = mini(min_y, crop.y)
+		
+		width = maxi(width, crop.x + crop.texture.get_width())
+		height = maxi(height, crop.y + crop.texture.get_height())
+	
+	var image: Image = Image.create_empty(
+		width - min_x, height - min_y, false, Image.FORMAT_L8
+	)
+	
+	for crop: CropInfo in crop_list:
+		var source: Rect2i = Rect2i(
+			0, 0, crop.texture.get_width(), crop.texture.get_height()
+		)
+		
+		var target: Vector2i = Vector2i(crop.x - min_x, crop.y - min_y)
+		
+		image.blit_rect(crop.image, source, target)
+		
+	texture = ImageTexture.create_from_image(image)
+	
+	size = Vector2i.ZERO
+	position = BinCell.BASE_SPRITE_OFFSET
+	position += Vector2(cell.sprite_x_offset, cell.sprite_y_offset)
+	position += Vector2(min_x, min_y)
+	
+	load_palette()
+	check_reindex()
+	check_bpp()
+
+
+func reload_cell() -> void:
+	load_cell(-1, cell)

@@ -68,11 +68,11 @@ func _input(event: InputEvent) -> void:
 	elif Input.is_action_just_pressed("ui_paste"):
 		paste_sprite(PasteMode.HERE)
 	
-	if Input.is_action_just_pressed("redo"):
-		redo()
-	
-	elif Input.is_action_just_pressed("undo"):
+	if Input.is_action_just_pressed_by_event("ui_undo", event, true):
 		undo()
+	
+	if Input.is_action_just_pressed_by_event("ui_redo", event, true):
+		redo()
 
 
 func initialize(p_session: Session, p_object: BinObject) -> void:
@@ -95,6 +95,10 @@ func notify_info_outdated() -> void:
 func notify_preview_outdated() -> void:
 	preview_outdated.emit()
  
+
+func notify_sprite_range_changed() -> void:
+	sprite_range_changed.emit()
+
 
 #region Undo/Redo
 func register_action_history() -> void:
@@ -303,8 +307,8 @@ func delete_sprites(from: int, to: int, redirect: bool) -> void:
 	for i: int in from:
 		new_array.append(sprite_block.get_sprite(i))
 	
-	for i: int in get_sprite_count() - to:
-		new_array.append(sprite_block.get_sprite(to + i))
+	for i: int in get_sprite_count() - how_many:
+		new_array.append(sprite_block.get_sprite(to + 1 + i))
 		
 	set_sprite_array(new_array)
 	
@@ -313,13 +317,16 @@ func delete_sprites(from: int, to: int, redirect: bool) -> void:
 		return
 	
 	if redirect:
-		redirect_cells(from, to, from - to)
+		redirect_cells(from, to, -how_many)
 			
 	else:
 		for cell: BinCell in scriptable.cells.cells:
 			if cell.sprite_index >= new_count:
 				undo_redo.add_do_property(cell, "sprite_index", cell.sprite_index - how_many)
 				undo_redo.add_undo_property(cell, "sprite_index", cell.sprite_index)
+	
+	undo_redo.add_do_method(notify_sprite_range_changed)
+	undo_redo.add_undo_method(notify_sprite_range_changed)
 	
 	status_register_action(action_text)
 	undo_redo.commit_action()

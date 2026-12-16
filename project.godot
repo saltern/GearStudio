@@ -63,6 +63,7 @@ enabled=PackedStringArray("res://addons/kanban_tasks/plugin.cfg")
 
 [gui]
 
+common/snap_controls_to_pixels=false
 theme/custom="res://main_theme.tres"
 theme/custom_font="uid://baruwur6x1qav"
 
@@ -118,69 +119,13 @@ ui_down={
 "script": null
 )]
 }
-ui_undo={
-"deadzone": 0.5,
-"events": []
-}
-ui_redo={
-"deadzone": 0.5,
-"events": []
-}
 undo={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"command_or_control_autoremap": true,
-"alt_pressed": false,
-"shift_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 90,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-)]
+"events": []
 }
 redo={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"command_or_control_autoremap": true,
-"alt_pressed": false,
-"shift_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 89,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-), Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": -1,
-"window_id": 0,
-"command_or_control_autoremap": true,
-"alt_pressed": false,
-"shift_pressed": true,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 90,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-)]
+"events": []
 }
 preview_pan={
 "deadzone": 0.2,

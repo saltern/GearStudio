@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 6.3499999 6.35"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   sodipodi:docname="options.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <title
+     id="title7">Four boxes, of which two are ticked</title>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="16"
+     inkscape:cx="17.34375"
+     inkscape:cy="15.40625"
+     inkscape:window-width="1920"
+     inkscape:window-height="1054"
+     inkscape:window-x="-4"
+     inkscape:window-y="-4"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showguides="true">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="0.26458333"
+       spacingy="0.26458334"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="1"
+       enabled="true"
+       visible="true" />
+    <sodipodi:guide
+       position="3.4395832,3.1749998"
+       orientation="0,-1"
+       id="guide4"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="3.1749998,4.2333332"
+       orientation="1,0"
+       id="guide5"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:#e0e0e0;fill-opacity:1;fill-rule:evenodd;stroke-width:0.529167"
+       d="m 3.4395833,3.4395833 v 2.38125 h 2.38125 v -2.38125 z M 3.7041667,3.7041667 H 5.55625 V 5.55625 H 3.7041667 Z"
+       id="path9" />
+    <path
+       style="fill:#e0e0e0;fill-opacity:1;fill-rule:evenodd;stroke-width:0.529167"
+       d="m 0.52916667,3.4395833 v 2.38125 H 2.9104167 l -10e-8,-1.3229164 H 2.6458332 l 10e-8,1.0583331 H 0.79375 V 3.7041667 l 1.0583333,2e-7 0,-0.2645834 z"
+       id="path8"
+       sodipodi:nodetypes="ccccccccccc" />
+    <path
+       style="fill:#e0e0e0;fill-opacity:1;fill-rule:evenodd;stroke-width:0.529167"
+       d="M 0.52916667,0.52916667 V 2.9104167 H 2.9104167 V 0.52916667 Z M 0.79375,0.79375 H 2.6458333 V 2.6458333 H 0.79375 Z"
+       id="rect4" />
+    <path
+       style="fill:none;stroke:#e0e0e0;stroke-width:0.52916667;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;stroke-dasharray:none"
+       d="m 1.2527583,4.3853431 0.5291667,0.5291667 1.0583334,-1.5875"
+       id="path6" />
+    <path
+       style="fill:#e0e0e0;fill-opacity:1;fill-rule:evenodd;stroke-width:0.529167"
+       d="M 3.4395832,0.52916684 V 2.9104168 h 2.38125 l -1e-7,-1.3229167 H 5.5562498 l 0,1.0583334 H 3.7041665 V 0.79375024 l 1.0583333,-1.9e-7 V 0.5291667 Z"
+       id="path8-8"
+       sodipodi:nodetypes="ccccccccccc" />
+    <path
+       style="fill:none;stroke:#e0e0e0;stroke-width:0.52916667;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1"
+       d="M 4.1631748,1.4749266 4.6923415,2.0040933 5.7506749,0.41659334"
+       id="path6-5" />
+  </g>
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Four boxes, of which two are ticked</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>

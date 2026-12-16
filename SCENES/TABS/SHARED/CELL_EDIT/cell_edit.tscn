@@ -303,6 +303,7 @@ text_overrun_behavior = 3
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
+format = "# %d"
 script = ExtResource("4_ckx06")
 
 [node name="offset" type="HBoxContainer" parent="content/scroll/margin/data/sprite_info/content" unique_id=1356225545]
@@ -348,6 +349,7 @@ size_flags_horizontal = 3
 min_value = -32768.0
 max_value = 32767.0
 alignment = 2
+format = "%d px"
 suffix = "px"
 script = ExtResource("5_r3hxp")
 
@@ -357,7 +359,7 @@ size_flags_horizontal = 3
 min_value = -32768.0
 max_value = 32767.0
 alignment = 2
-suffix = "px"
+format = "%d px"
 script = ExtResource("6_ua8f0")
 
 [node name="controls_b" type="HBoxContainer" parent="content/scroll/margin/data/sprite_info/content/offset" unique_id=6681363]
@@ -535,7 +537,6 @@ popup/item_5/id = 5
 script = ExtResource("9_4ybbf")
 
 [node name="editable" type="VBoxContainer" parent="content/scroll/margin/data/boxes_f/content" unique_id=796363483]
-visible = false
 layout_mode = 2
 
 [node name="list" type="ScrollContainer" parent="content/scroll/margin/data/boxes_f/content/editable" unique_id=1183614229]

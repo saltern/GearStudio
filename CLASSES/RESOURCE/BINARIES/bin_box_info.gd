@@ -2,6 +2,7 @@ class_name BinBoxInfo extends Serializable
 
 const SIZE: int = 0xC
 const ADDRESS_TYPE: int = 0x08
+const REGION_GRID_SIZE: int = 8
 
 enum Type {
 	HITBOX_ALT,
@@ -53,3 +54,7 @@ func deserialize(bin_data: PackedByteArray, is_big_endian: bool) -> void:
 
 func is_region() -> bool:
 	return (type == Type.REGION_BACK or type == Type.REGION_FRONT)
+
+
+func get_region_offset() -> Vector2i:
+	return Vector2i(crop_x_offset, crop_y_offset) * REGION_GRID_SIZE

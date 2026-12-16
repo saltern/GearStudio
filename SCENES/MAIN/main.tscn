@@ -1685,11 +1685,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1uhqi")
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("transform")
+transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 
-[node name="transform" type="Node2D" parent="sprite_import_dialog/margin/content/preview/borders/clipper" unique_id=1166628787]
+[node name="transform" type="Node2D" parent="sprite_import_dialog/margin/content/preview/borders/clipper" unique_id=1111354121]
+physics_interpolation_mode = 2
 script = ExtResource("50_ejt0a")
+metadata/_custom_type_script = "uid://bv55m7m2123u6"
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
@@ -2134,13 +2136,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_o0cuk")
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("transform")
+transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
-[node name="transform" type="Node2D" parent="sprite_export_dialog/margin/content/preview/borders/clipper" unique_id=680329606]
-position = Vector2(301, 279)
+[node name="transform" type="Node2D" parent="sprite_export_dialog/margin/content/preview/borders/clipper" unique_id=255799637]
 script = ExtResource("50_ejt0a")
 metadata/_custom_type_script = "uid://bv55m7m2123u6"
 
@@ -2346,10 +2347,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_c1c4h")
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("transform")
+transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 
-[node name="transform" type="Node2D" parent="sprite_delete_dialog/margin/content/preview/borders/clipper" unique_id=892121238]
+[node name="transform" type="Node2D" parent="sprite_delete_dialog/margin/content/preview/borders/clipper" unique_id=1610888492]
 script = ExtResource("50_ejt0a")
 metadata/_custom_type_script = "uid://bv55m7m2123u6"
 

@@ -442,11 +442,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_gv0qh")
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-transform = NodePath("transform")
+transform = NodePath("")
 
-[node name="transform" type="Node2D" parent="editor/menu/batch/margin/content/preview/borders/clipper" unique_id=1292197253]
+[node name="transform" type="Node2D" parent="editor/menu/batch/margin/content/preview/borders/clipper" unique_id=1972477316]
 position = Vector2(471, 337)
 script = ExtResource("22_8f7uu")
+metadata/_custom_type_script = "uid://bv55m7m2123u6"
 
 [node name="background_a" type="ColorRect" parent="editor/menu/batch/margin/content/preview/borders/clipper/transform" unique_id=1410329678]
 texture_filter = 1
@@ -722,6 +723,7 @@ layout_mode = 2
 
 [node name="tools" type="HBoxContainer" parent="editor/content/control_panel/editors/content/sprite/content" unique_id=33806221]
 layout_mode = 2
+theme_override_constants/separation = 2
 
 [node name="edit" type="Button" parent="editor/content/control_panel/editors/content/sprite/content/tools" unique_id=174737806]
 visible = false
@@ -793,20 +795,24 @@ layout_mode = 2
 
 [node name="tools" type="HBoxContainer" parent="editor/content/control_panel/editors/content/palette/content" unique_id=1449865641]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 2
 
 [node name="open_editor" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=1818794532 node_paths=PackedStringArray("controls")]
 layout_mode = 2
+size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("ButtonGroup_crfo6")
 icon = ExtResource("5_dd2h3")
+icon_alignment = 1
 script = ExtResource("16_33ko7")
 controls = [NodePath("../../../../../../../pal_edit_panel"), NodePath("../../palette_grid/selection_manager")]
 
 [node name="import" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=226760019 node_paths=PackedStringArray("window")]
 layout_mode = 2
+size_flags_horizontal = 3
 tooltip_text = "SPRITE_EDIT_PALETTE_IMPORT_TOOLTIP"
 icon = ExtResource("1_avote")
+icon_alignment = 1
 script = ExtResource("19_lfy6y")
 window = NodePath("import_dialog")
 
@@ -822,7 +828,9 @@ pal_helper = NodePath("../../../../../../../../../../PaletteEditorHelper")
 
 [node name="export" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=1768968649 node_paths=PackedStringArray("window")]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("3_k44mp")
+icon_alignment = 1
 script = ExtResource("19_lfy6y")
 window = NodePath("export_dialog")
 
@@ -836,27 +844,35 @@ pal_helper = NodePath("../../../../../../../../../../PaletteEditorHelper")
 
 [node name="reindex" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=646594565 node_paths=PackedStringArray("pal_helper")]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("4_smuy5")
+icon_alignment = 1
 script = ExtResource("23_jjeie")
 pal_helper = NodePath("../../../../../../../../../PaletteEditorHelper")
 
 [node name="reorder" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=706085418 node_paths=PackedStringArray("selection_manager")]
 layout_mode = 2
+size_flags_horizontal = 3
 toggle_mode = true
 button_group = SubResource("ButtonGroup_crfo6")
 icon = ExtResource("1_wlvqu")
+icon_alignment = 1
 script = ExtResource("25_nugno")
 selection_manager = NodePath("../../palette_grid/selection_manager")
 
 [node name="half" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=1983393499]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("10_hsdhq")
+icon_alignment = 1
 script = ExtResource("8_0pyps")
 property = 1
 
 [node name="purge" type="Button" parent="editor/content/control_panel/editors/content/palette/content/tools" unique_id=961951551]
 layout_mode = 2
+size_flags_horizontal = 3
 icon = ExtResource("4_k8l8e")
+icon_alignment = 1
 script = ExtResource("8_0pyps")
 property = 2
 
@@ -987,12 +1003,11 @@ metadata/_edit_lock_ = true
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-transform = NodePath("transform")
+transform = NodePath("")
 metadata/_edit_lock_ = true
 
-[node name="transform" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=979386475]
+[node name="transform" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=1722023837]
 material = SubResource("CanvasItemMaterial_eucjh")
-position = Vector2(471, 337)
 script = ExtResource("22_8f7uu")
 metadata/_custom_type_script = "uid://bv55m7m2123u6"
 
