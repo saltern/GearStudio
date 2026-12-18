@@ -1,4 +1,4 @@
-class_name EditableBoxResizer extends TextureRect
+class_name SelectionResizer extends TextureRect
 
 const FULL_SIZE: int = 12
 const HALF_SIZE: int = 6
@@ -15,8 +15,10 @@ enum Type {
 }
 
 var type: Type
+var blocking: bool = false
 
 @onready var editor: CellEditor = owner
+@onready var selection: CellEditorSelection = get_parent()
 
 
 func _ready() -> void:
@@ -33,58 +35,50 @@ func _ready() -> void:
 			mouse_default_cursor_shape = Control.CURSOR_BDIAGSIZE
 	
 	editor.preview.zoom_changed.connect(on_zoom_changed)
-	editor.box_all_deselected.connect(hide)
-	editor.box_selected.connect(on_box_selected.unbind(2))
-	editor.boxes_dragged.connect(update.unbind(1))
-	
-	visible = false
+	selection.resizers_outdated.connect(update)
 
 
-func update() -> void:
-	var min_x: int = INT64_MAX
-	var min_y: int = INT64_MAX
-	var max_x: int = INT64_MIN
-	var max_y: int = INT64_MIN
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		match event.button_index:
+			MouseButton.MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					# Left click ON
+					editor.box_selection_change_start()
+				else:
+					# Left click OFF
+					editor.box_selection_change_end()
 	
-	for box: EditableBox in editor.boxes_selected:
-		var box_info: BinBoxInfo = box.box_info
+	if event is InputEventMouseMotion:
+		if not editor.box_selection_is_changing:
+			return
 		
-		min_x = mini(min_x, box_info.x_offset)
-		min_y = mini(min_y, box_info.y_offset)
-		max_x = maxi(max_x, box_info.x_offset + box_info.width)
-		max_y = maxi(max_y, box_info.y_offset + box_info.height)
-	
-	# L - R
-	match type:
-		Type.TOP_LEFT, Type.LEFT, Type.BOTTOM_LEFT:
-			position.x = min_x
-			position.x -= FULL_SIZE * scale.x
-		Type.TOP, Type.BOTTOM:
-			position.x = min_x + (max_x - min_x) / 2
-			position.x -= HALF_SIZE * scale.x
-		Type.TOP_RIGHT, Type.RIGHT, Type.BOTTOM_RIGHT:
-			position.x = max_x
-	
-	# U - D
-	match type:
-		Type.TOP_LEFT, Type.TOP, Type.TOP_RIGHT:
-			position.y = min_y
-			position.y -= FULL_SIZE * scale.x
-		Type.LEFT, Type.RIGHT:
-			position.y = min_y + (max_y - min_y) / 2
-			position.y -= HALF_SIZE * scale.x
-		Type.BOTTOM_LEFT, Type.BOTTOM, Type.BOTTOM_RIGHT:
-			position.y = max_y
+		editor.box_selection_resize(type, event.relative * scale)
 
 
 func on_zoom_changed(factor: float) -> void:
 	scale = Vector2.ONE / factor
-
-
-func on_box_selected() -> void:
-	if editor.boxes_selected.is_empty():
-		hide()
-		return
-	
-	show()
 	update()
+
+
+func update() -> void:
+	match type:
+		Type.TOP_LEFT, Type.LEFT, Type.BOTTOM_LEFT:
+			position.x = -FULL_SIZE * scale.x
+		Type.TOP, Type.BOTTOM:
+			position.x = selection.size.x / 2
+			position.x -= HALF_SIZE * scale.x
+		_:
+			position.x = selection.size.x
+	
+	match type:
+		Type.TOP_LEFT, Type.TOP, Type.TOP_RIGHT:
+			position.y = -FULL_SIZE * scale.y
+		Type.LEFT, Type.RIGHT:
+			position.y = selection.size.y / 2
+			position.y -= HALF_SIZE * scale.y
+		_:
+			position.y = selection.size.y
+
+	position.x = round(position.x)
+	position.y = round(position.y)

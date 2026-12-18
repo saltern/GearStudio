@@ -58,3 +58,19 @@ func is_region() -> bool:
 
 func get_region_offset() -> Vector2i:
 	return Vector2i(crop_x_offset, crop_y_offset) * REGION_GRID_SIZE
+
+
+func get_position() -> Vector2i:
+	return Vector2i(x_offset, y_offset)
+
+
+func get_size() -> Vector2i:
+	return Vector2i(width, height)
+	
+
+func get_position_f() -> Vector2:
+	return Vector2(x_offset, y_offset)
+
+
+func get_size_f() -> Vector2:
+	return Vector2(width, height)

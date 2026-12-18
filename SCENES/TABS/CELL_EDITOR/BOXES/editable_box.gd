@@ -5,20 +5,17 @@ var editor: CellEditor
 var cell: BinCell
 var index: int
 var box_info: BinBoxInfo
-var selected: bool = false
-var dragging: bool = false
 
 
 func _ready() -> void:
-	position.x = box_info.x_offset
-	position.y = box_info.y_offset
-	size.x = box_info.width
-	size.y = box_info.height
+	position = box_info.get_position()
+	size = box_info.get_size()
 	
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	
-	editor.box_all_deselected.connect(deselect)
-	editor.box_selected.connect(on_box_selected)
+	editor.preview_outdated.connect(on_preview_outdated)
+	editor.box_selection_updated.connect(on_box_selection_updated)
+	editor.box_force_select.connect(on_box_force_select)
 
 
 func _process(_delta: float) -> void:
@@ -26,56 +23,31 @@ func _process(_delta: float) -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		handle_drag(event)
-		return
-	
-	if not event is InputEventMouseButton:
-		return
-	
-	var click: InputEventMouseButton = event
-	
-	if not click.pressed:
-		match click.button_index:
+	if event is InputEventMouseButton:
+		match event.button_index:
 			MouseButton.MOUSE_BUTTON_LEFT:
-				if dragging:
-					dragging = false
-					editor.box_drag_finished()
-				else:
-					editor.box_select(self, click.shift_pressed)
-				
-				get_viewport().set_input_as_handled()
-	
-	else:
-		match click.button_index:
-			MouseButton.MOUSE_BUTTON_LEFT:
-				if selected:
-					dragging = true
-
-
-func handle_drag(movement: InputEventMouseMotion) -> void:
-	if not dragging:
-		return
-	
-	editor.box_drag(movement.relative)
-
+				if not event.pressed:
+					if not editor.box_selection_is_changing:
+						editor.box_select(self, event.shift_pressed)
+		
 
 func _draw() -> void:
 	var color: Color = Settings.get_box_color(box_info)
 	var t: int = Settings.box_thickness
 	
-	if selected:
+	#if selected:
+	if editor.box_is_selected(self):
 		color.a = abs(sin(Engine.get_physics_frames() / 10.0))
 	
 	# Region preview
-	if box_info.is_region() and selected:
+	if box_info.is_region() and editor.box_is_selected(self):
 		draw_region_preview()
 		
 	# Top, bottom, left, right
 	draw_rect(Rect2i(0, 0, size.x, t), color)
 	draw_rect(Rect2i(0, size.y - t, size.x, t), color)
-	draw_rect(Rect2i(0, 0, t, size.y), color)
-	draw_rect(Rect2i(size.x - t, 0, t, size.y), color)
+	draw_rect(Rect2i(0, t, t, size.y - 2 * t), color)
+	draw_rect(Rect2i(size.x - t, t, t, size.y - 2 * t), color)
 
 
 func draw_region_preview() -> void:
@@ -96,12 +68,26 @@ func draw_region_preview() -> void:
 	draw_rect(Rect2i(at.x + size.x - t, at.y, t, size.y), color)
 
 
-func deselect() -> void:
-	selected = false
-
-
-func on_box_selected(box: EditableBox, is_selected: bool) -> void:
-	if not box == self:
+func on_box_selection_updated() -> void:
+	if not editor.box_is_selected(self):
 		return
 	
-	selected = is_selected
+	if not editor.box_selection_is_changing:
+		return
+	
+	var target: Rect2i = editor.box_get_transformed_rect(self)
+	
+	position = target.position
+	size = target.size
+
+
+func on_preview_outdated() -> void:
+	position = box_info.get_position()
+	size = box_info.get_size()
+
+
+func on_box_force_select(box_index: int) -> void:
+	if box_index != index:
+		return
+	
+	editor.box_select(self, true)

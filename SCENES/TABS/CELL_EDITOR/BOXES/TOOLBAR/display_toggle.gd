@@ -7,7 +7,7 @@ extends Button
 
 
 func _toggled(toggled_on: bool) -> void:
-	editor.boxes_display = toggled_on
+	editor.box_display = toggled_on
 	
 	if toggled_on:
 		icon = icon_on

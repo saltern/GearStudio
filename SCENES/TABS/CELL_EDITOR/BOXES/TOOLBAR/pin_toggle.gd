@@ -10,7 +10,7 @@ func _ready() -> void:
 
 
 func _toggled(toggled_on: bool) -> void:
-	editor.boxes_pinned = toggled_on
+	editor.box_pinned = toggled_on
 
 
 func on_edit_toggled(toggled_on: bool) -> void:

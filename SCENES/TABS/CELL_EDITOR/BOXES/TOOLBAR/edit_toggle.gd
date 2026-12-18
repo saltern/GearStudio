@@ -10,11 +10,11 @@ func _ready() -> void:
 	toggle_mode = true
 	button_pressed = false
 	
-	editor.boxes_display_toggled.connect(on_boxes_display_toggled)
+	editor.box_display_toggled.connect(on_boxes_display_toggled)
 
 
 func _toggled(toggled_on: bool) -> void:
-	editor.boxes_editable = toggled_on
+	editor.box_editing = toggled_on
 	
 	if toggled_on:
 		icon = icon_on

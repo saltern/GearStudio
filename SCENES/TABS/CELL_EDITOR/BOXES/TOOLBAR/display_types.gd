@@ -4,7 +4,7 @@ extends MenuButton
 
 
 func _ready() -> void:
-	editor.boxes_display_toggled.connect(on_boxes_display_toggled)
+	editor.box_display_toggled.connect(on_boxes_display_toggled)
 	
 	get_popup().add_check_item("CELL_EDIT_BOXES_TYPES_HITBOXES")
 	get_popup().add_check_item("CELL_EDIT_BOXES_TYPES_HURTBOXES")

@@ -26,8 +26,8 @@ func _gui_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	
-	#if not has_mouse:
-	#	return
+	if not has_mouse:
+		return
 	
 	if Input.is_action_just_pressed("preview_pan"):
 		grab_focus.call_deferred()
@@ -44,7 +44,6 @@ func _gui_input(event: InputEvent) -> void:
 		grab_focus.call_deferred()
 		transform.zoom_in()
 		zoom_changed.emit(transform.scale.x)
-		print("Zoom in call")
 		return
 	
 	if Input.is_action_just_pressed("preview_zoom_out") and event.is_pressed():

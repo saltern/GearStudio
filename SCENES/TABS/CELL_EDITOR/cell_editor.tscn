@@ -38,8 +38,9 @@
 [ext_resource type="Script" uid="uid://6rjfvan853y4" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/copy.gd" id="20_jhuur"]
 [ext_resource type="Script" uid="uid://cr0gqt4c8f4iw" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/delete.gd" id="21_pwipv"]
 [ext_resource type="Script" uid="uid://dsiyehll2wkgi" path="res://SCENES/TABS/CELL_EDITOR/preview.gd" id="32_f0pfa"]
-[ext_resource type="Script" uid="uid://7a75nb1jydvb" path="res://SCENES/TABS/CELL_EDITOR/box_parent.gd" id="39_oobsf"]
+[ext_resource type="Script" uid="uid://b0jiirf1vpi5y" path="res://SCENES/TABS/CELL_EDITOR/selection.gd" id="40_cxeet"]
 [ext_resource type="Texture2D" uid="uid://bvsr403g04j8j" path="res://GRAPHICS/RESIZER.PNG" id="40_f0pfa"]
+[ext_resource type="Texture2D" uid="uid://dgrhubi2cjv0h" path="res://GRAPHICS/ANTS.PNG" id="41_5ol3w"]
 [ext_resource type="Script" uid="uid://d0deravnbt7mf" path="res://SCENES/TABS/CELL_EDITOR/BOXES/editable_box_resizer.gd" id="41_cxeet"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_2qkku"]
@@ -82,7 +83,7 @@ shader_parameter/selecting_max = -1
 shader_parameter/palette = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/palette_as_rgb = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="CELL_EDIT_TITLE" type="MarginContainer" unique_id=172921086 node_paths=PackedStringArray("preview")]
+[node name="CELL_EDIT_TITLE" type="MarginContainer" unique_id=172921086 node_paths=PackedStringArray("preview", "box_parent")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -90,6 +91,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pfrei")
 preview = NodePath("editor/content/preview/borders/clipper")
+box_parent = NodePath("editor/content/preview/borders/clipper/transform/box_parent")
 
 [node name="editor" type="VBoxContainer" parent="." unique_id=1928911468]
 layout_mode = 2
@@ -675,79 +677,85 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("39_oobsf")
 
-[node name="resizers" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=14623346]
+[node name="selection" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1387148841]
+texture_repeat = 2
 layout_mode = 3
 anchors_preset = 0
+mouse_default_cursor_shape = 2
+script = ExtResource("40_cxeet")
+ants = ExtResource("41_5ol3w")
+metadata/_custom_type_script = "uid://b0jiirf1vpi5y"
 
-[node name="resizer_7" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=248205706]
+[node name="resizer_7" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=248205706]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -12.0
-offset_top = -12.0
-grow_horizontal = 0
-grow_vertical = 0
+offset_right = 12.0
+offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_8" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1823388699]
-layout_mode = 0
+[node name="resizer_8" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=1823388699]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_9" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1061406258]
-layout_mode = 0
+[node name="resizer_9" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=1061406258]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+offset_transform_position = Vector2(6, -12)
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_4" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1960226657]
-layout_mode = 0
+[node name="resizer_4" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=1960226657]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_6" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1237134029]
-layout_mode = 0
+[node name="resizer_6" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=1237134029]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_1" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=576838242]
-layout_mode = 0
+[node name="resizer_1" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=576838242]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_2" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=1562020577]
-layout_mode = 0
+[node name="resizer_2" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=1562020577]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
 
-[node name="resizer_3" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/resizers" unique_id=77648600]
-layout_mode = 0
+[node name="resizer_3" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/selection" unique_id=77648600]
+layout_mode = 1
 offset_right = 12.0
 offset_bottom = 12.0
+mouse_filter = 0
 texture = ExtResource("40_f0pfa")
 script = ExtResource("41_cxeet")
 metadata/_custom_type_script = "uid://d0deravnbt7mf"
