@@ -28,7 +28,7 @@ func _gui_input(event: InputEvent) -> void:
 			MouseButton.MOUSE_BUTTON_LEFT:
 				if not event.pressed:
 					if not editor.box_selection_is_changing:
-						editor.box_select(self, event.shift_pressed)
+						editor.box_select(index, event.shift_pressed)
 		
 
 func _draw() -> void:
@@ -36,11 +36,11 @@ func _draw() -> void:
 	var t: int = Settings.box_thickness
 	
 	#if selected:
-	if editor.box_is_selected(self):
+	if editor.box_is_selected(index):
 		color.a = abs(sin(Engine.get_physics_frames() / 10.0))
 	
 	# Region preview
-	if box_info.is_region() and editor.box_is_selected(self):
+	if box_info.is_region() and editor.box_is_selected(index):
 		draw_region_preview()
 		
 	# Top, bottom, left, right
@@ -69,7 +69,7 @@ func draw_region_preview() -> void:
 
 
 func on_box_selection_updated() -> void:
-	if not editor.box_is_selected(self):
+	if not editor.box_is_selected(index):
 		return
 	
 	if not editor.box_selection_is_changing:
@@ -90,4 +90,4 @@ func on_box_force_select(box_index: int) -> void:
 	if box_index != index:
 		return
 	
-	editor.box_select(self, true)
+	editor.box_select(index, true)

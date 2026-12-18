@@ -31,7 +31,7 @@ var box_editing	: bool = false:
 		box_editing_toggled.emit(value)
 
 var box_nodes		: Array[EditableBox]
-var box_selection	: Array[EditableBox]
+var box_selection	: PackedInt32Array
 var box_selection_rect: Rect2
 var box_selection_rect_to: Rect2
 var box_selection_is_changing: bool = false
@@ -193,25 +193,31 @@ func box_load() -> void:
 		box_parent.add_child(new_box)
 
 
-func box_select(box: EditableBox, additive: bool = false) -> void:
+func box_select(index: int, additive: bool = false) -> void:
 	var action_text: String = "<LOC!> Select box"
 	
-	var old: Array[EditableBox] = box_selection.duplicate()
-	var new: Array[EditableBox] = box_selection.duplicate()
+	#var old: PackedInt32Array
+	
+	#for box: EditableBox in box_selection:
+	
+	var old: PackedInt32Array = box_selection.duplicate()
+	var new: PackedInt32Array = box_selection.duplicate()
 	
 	if additive:
-		if new.has(box):
-			new.remove_at(new.find(box))
+		if new.has(index):
+			new.remove_at(new.find(index))
 		else:
-			new.append(box)
+			new.append(index)
 	else:
-		new = [box]
+		new = [index]
 	
 	undo_redo.create_action(action_text)
 	
+	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
 	undo_redo.add_do_method(box_select_commit.bind(new.duplicate()))
 	undo_redo.add_do_method(box_selection_update)
 	
+	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
 	undo_redo.add_undo_method(box_select_commit.bind(old.duplicate()))
 	undo_redo.add_undo_method(box_selection_update)
 	
@@ -219,7 +225,7 @@ func box_select(box: EditableBox, additive: bool = false) -> void:
 	undo_redo.commit_action()
 
 
-func box_select_commit(new: Array[EditableBox]) -> void:
+func box_select_commit(new: PackedInt32Array) -> void:
 	box_selection = new.duplicate()
 
 
@@ -234,8 +240,9 @@ func box_selection_update() -> void:
 		var max_x: int = INT64_MIN
 		var max_y: int = INT64_MIN
 		
-		for item: EditableBox in box_selection:
-			var box_info: BinBoxInfo = item.box_info
+		for idx: int in box_selection:
+			#var box_info: BinBoxInfo = item.box_info
+			var box_info: BinBoxInfo = box_nodes[idx].box_info
 			
 			min_x = mini(min_x, box_info.x_offset)
 			min_y = mini(min_y, box_info.y_offset)
@@ -255,22 +262,24 @@ func box_deselect_all() -> void:
 	
 	var action_text: String = "<LOC!> Clear selection"
 	
-	var new: Array[EditableBox] = []
-	var old: Array[EditableBox] = box_selection.duplicate()
+	var new: PackedInt32Array = []
+	var old: PackedInt32Array = box_selection.duplicate()
 	
 	undo_redo.create_action(action_text)
 	
+	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
 	undo_redo.add_do_method(box_select_commit.bind(new))
 	undo_redo.add_do_method(box_selection_update)
 	
+	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
 	undo_redo.add_undo_method(box_select_commit.bind(old))
 	undo_redo.add_undo_method(box_selection_update)
 	
 	undo_redo.commit_action()
 
 
-func box_is_selected(box: EditableBox) -> bool:
-	return box_selection.has(box)
+func box_is_selected(index: int) -> bool:
+	return box_selection.has(index)
 
 
 func box_selection_change_start() -> void:
@@ -362,7 +371,7 @@ func box_apply_transformations() -> void:
 	else:
 		action_text = tr("ACTION_CELL_EDIT_BOX_MODIFY").format({
 			"index": cell_index,
-			"box": box_selection[0].index,
+			"box": box_selection[0],
 		})
 	
 	undo_redo.create_action(action_text)
@@ -370,7 +379,8 @@ func box_apply_transformations() -> void:
 	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
 	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
 	
-	for box: EditableBox in box_selection:
+	for idx: int in box_selection:
+		var box: EditableBox = box_nodes[idx]
 		var target: Rect2i = box_get_transformed_rect(box)
 		var box_info: BinBoxInfo = box.box_info
 		
