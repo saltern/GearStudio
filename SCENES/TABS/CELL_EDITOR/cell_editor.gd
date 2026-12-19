@@ -5,9 +5,11 @@ signal cell_forced
 signal preview_outdated
 
 signal box_display_toggled
+signal box_display_types_changed
 signal box_editing_toggled
+signal box_drawing_toggled
 signal box_selection_updated
-signal box_force_select
+#signal box_force_select
 
 @export var preview: ZoomablePreview
 @export var sprite_display: SpriteDisplay
@@ -24,19 +26,40 @@ var box_display	: bool = true:
 	set(value):
 		box_display = value
 		box_display_toggled.emit(value)
+		box_parent.visible = value
+		if !value:
+			box_editing = false
+var box_display_types: Dictionary = {
+	-1: true,
+	BinBoxInfo.Type.HITBOX_ALT: true,
+	BinBoxInfo.Type.HITBOX: true,
+	BinBoxInfo.Type.HURTBOX: true,
+	BinBoxInfo.Type.REGION_BACK: true,
+	BinBoxInfo.Type.COLLISION_EXTEND: true,
+	BinBoxInfo.Type.SPECIAL: true,
+	BinBoxInfo.Type.REGION_FRONT: true,
+}
 
 var box_editing	: bool = false:
 	set(value):
 		box_editing = value
 		box_editing_toggled.emit(value)
+		box_deselect_all()
 
 var box_nodes		: Array[EditableBox]
 var box_selection	: PackedInt32Array
 var box_selection_rect: Rect2
+# Values for box resizing --
+var box_selection_from: Vector2
+var box_selection_to: Vector2
+# Values for box resizing --
 var box_selection_rect_to: Rect2
 var box_selection_is_changing: bool = false
 
-var box_drawing	: bool = false
+var box_drawing	: bool = false:
+	set(value):
+		box_drawing = value
+		box_drawing_toggled.emit(value)
 var box_pinned	: bool = false
 
 
@@ -99,7 +122,6 @@ func undo() -> void:
 		Status.set_status("ACTION_NO_UNDO")
 		return
 	
-	print(undo_redo.get_version())
 	undo_redo.undo()
 
 
@@ -119,7 +141,7 @@ func cell_load(index: int) -> void:
 	cell_index = index
 	this_cell = object.get_cell(cell_index)
 	box_load()
-	box_selection.clear()
+	box_selection.clear() # Bad?
 	notify_cell_changed(cell_index, this_cell)
 
 
@@ -194,44 +216,40 @@ func box_load() -> void:
 
 
 func box_select(index: int, additive: bool = false) -> void:
-	var action_text: String = "<LOC!> Select box"
-	
-	#var old: PackedInt32Array
-	
-	#for box: EditableBox in box_selection:
-	
-	var old: PackedInt32Array = box_selection.duplicate()
-	var new: PackedInt32Array = box_selection.duplicate()
+	if not box_editing:
+		return
 	
 	if additive:
-		if new.has(index):
-			new.remove_at(new.find(index))
+		if box_selection.has(index):
+			box_selection.remove_at(box_selection.find(index))
 		else:
-			new.append(index)
+			box_selection.append(index)
 	else:
-		new = [index]
+		box_selection = [index]
 	
-	undo_redo.create_action(action_text)
-	
-	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
-	undo_redo.add_do_method(box_select_commit.bind(new.duplicate()))
-	undo_redo.add_do_method(box_selection_update)
-	
-	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
-	undo_redo.add_undo_method(box_select_commit.bind(old.duplicate()))
-	undo_redo.add_undo_method(box_selection_update)
-	
-	status_register_action(action_text)
-	undo_redo.commit_action()
+	box_selection_update()
 
 
 func box_select_commit(new: PackedInt32Array) -> void:
+	if not box_editing or box_drawing:
+		new = []
+	
 	box_selection = new.duplicate()
+
+
+func box_selection_register() -> void:
+	var save: PackedInt32Array = box_selection.duplicate()
+	
+	undo_redo.add_do_method(box_select_commit.bind(save))
+	undo_redo.add_do_method(box_selection_update)
+	
+	undo_redo.add_undo_method(box_select_commit.bind(save))
+	undo_redo.add_undo_method(box_selection_update)
 
 
 func box_selection_update() -> void:
 	if box_selection.is_empty():
-		box_selection_rect = Rect2(Vector2.ZERO, Vector2.ZERO)
+		box_selection_rect = Rect2i(Vector2i.ZERO, Vector2i.ZERO)
 	
 	else:
 		# Update selection boundaries
@@ -241,7 +259,6 @@ func box_selection_update() -> void:
 		var max_y: int = INT64_MIN
 		
 		for idx: int in box_selection:
-			#var box_info: BinBoxInfo = item.box_info
 			var box_info: BinBoxInfo = box_nodes[idx].box_info
 			
 			min_x = mini(min_x, box_info.x_offset)
@@ -257,42 +274,29 @@ func box_selection_update() -> void:
 
 
 func box_deselect_all() -> void:
-	if box_selection.is_empty():
-		return
-	
-	var action_text: String = "<LOC!> Clear selection"
-	
-	var new: PackedInt32Array = []
-	var old: PackedInt32Array = box_selection.duplicate()
-	
-	undo_redo.create_action(action_text)
-	
-	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
-	undo_redo.add_do_method(box_select_commit.bind(new))
-	undo_redo.add_do_method(box_selection_update)
-	
-	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
-	undo_redo.add_undo_method(box_select_commit.bind(old))
-	undo_redo.add_undo_method(box_selection_update)
-	
-	undo_redo.commit_action()
+	box_selection = []
+	box_selection_update()
 
 
 func box_is_selected(index: int) -> bool:
+	if not box_editing:
+		return false
+	
 	return box_selection.has(index)
 
 
 func box_selection_change_start() -> void:
 	box_selection_is_changing = true
+	box_selection_from = box_selection_rect.position
+	box_selection_to = box_selection_rect.end
 
 
 func box_selection_change_end() -> void:
-	box_selection_is_changing = false
-	
 	if box_selection_rect != box_selection_rect_to:
 		box_apply_transformations()
 		box_selection_rect = box_selection_rect_to
-		notify_selection_updated()
+	
+	box_selection_is_changing = false
 
 
 func box_selection_move(relative: Vector2) -> void:
@@ -306,38 +310,64 @@ func box_selection_resize(
 	# Enum shorthand
 	var t := SelectionResizer.Type
 
-	var source: Rect2 = box_selection_rect
 	var target: Rect2 = box_selection_rect_to
 
 	# L - R
 	match type:
 		t.TOP_LEFT, t.LEFT, t.BOTTOM_LEFT:
-			target.position.x += relative.x
-			target.end.x -= relative.x
+			box_selection_from.x += relative.x
 			
 		t.TOP_RIGHT, t.RIGHT, t.BOTTOM_RIGHT:
-			target.end.x += relative.x
+			box_selection_to.x += relative.x
 	
 	# U - D
 	match type:
 		t.TOP_LEFT, t.TOP, t.TOP_RIGHT:
-			target.position.y += relative.y
-			target.end.y -= relative.y
+			box_selection_from.y += relative.y
 			
 		t.BOTTOM_LEFT, t.BOTTOM, t.BOTTOM_RIGHT:
-			target.end.y += relative.y
+			box_selection_to.y += relative.y
 	
-	target.position.x = minf(target.position.x, source.end.x)
-	target.position.y = minf(target.position.y, source.end.y)
-	target.size.x = maxf(target.size.x, 0)
-	target.size.y = maxf(target.size.y, 0)
+	target.position.x = min(box_selection_from.x, box_selection_to.x)
+	target.end.x = max(box_selection_from.x, box_selection_to.x)
+	target.position.y = min(box_selection_from.y, box_selection_to.y)
+	target.end.y = max(box_selection_from.y, box_selection_to.y)
 	
 	box_selection_rect_to = target
 	
 	notify_selection_updated()
 
 
-func box_get_transformed_rect(box: EditableBox) -> Rect2i:
+func box_selection_get_rect() -> Rect2:
+	var rect: Rect2
+	
+	if box_selection_is_changing:
+		var old_rect: Rect2 = box_selection_rect
+		rect = box_selection_rect_to
+		
+		if Input.is_key_pressed(KEY_SHIFT) and rect.size == old_rect.size:
+			var translation: Vector2 = rect.position - old_rect.position
+			
+			if abs(translation.x) > abs(translation.y):
+				rect.position.y = old_rect.position.y
+			else:
+				rect.position.x = old_rect.position.x
+	
+	else:
+		rect = box_selection_rect
+	
+	return rect
+
+
+func box_selection_has_region() -> bool:
+	for box_idx: int in box_selection:
+		if box_nodes[box_idx].box_info.is_region():
+			return true
+	
+	return false
+
+
+func box_get_transformed_rect(box: EditableBox) -> Rect2:
 	var source: Rect2 = box_selection_rect
 	var target: Rect2 = box_selection_rect_to
 	
@@ -353,12 +383,14 @@ func box_get_transformed_rect(box: EditableBox) -> Rect2i:
 		
 		to_size *= (target.size / source.size)
 		
-		return Rect2i(to_pos, to_size)
+		return Rect2(to_pos, to_size)
 	
+	# Translate
 	elif source.position != target.position:
+		target = box_selection_get_rect()
 		to_pos += target.position - source.position
 	
-	return Rect2i(to_pos, to_size)
+	return Rect2(to_pos, to_size)
 
 
 func box_apply_transformations() -> void:
@@ -381,7 +413,7 @@ func box_apply_transformations() -> void:
 	
 	for idx: int in box_selection:
 		var box: EditableBox = box_nodes[idx]
-		var target: Rect2i = box_get_transformed_rect(box)
+		var target: Rect2 = box_get_transformed_rect(box)
 		var box_info: BinBoxInfo = box.box_info
 		
 		undo_redo.add_do_property(box_info, "x_offset", target.position.x)
@@ -394,11 +426,19 @@ func box_apply_transformations() -> void:
 		undo_redo.add_undo_property(box_info, "width", box_info.width)
 		undo_redo.add_undo_property(box_info, "height", box_info.height)
 	
-	undo_redo.add_do_method(box_selection_update)
-	undo_redo.add_do_method(notify_preview_outdated)
+	box_selection_register()
 	
-	undo_redo.add_undo_method(box_selection_update)
+	undo_redo.add_do_method(notify_preview_outdated)
 	undo_redo.add_undo_method(notify_preview_outdated)
 	
 	status_register_action(action_text)
 	undo_redo.commit_action()
+
+
+func box_display_set_type(type: BinBoxInfo.Type, enabled: bool) -> void:
+	box_display_types[type] = enabled
+	box_display_types_changed.emit()
+
+
+func box_display_is_type_enabled(type: BinBoxInfo.Type) -> bool:
+	return box_display_types[type]

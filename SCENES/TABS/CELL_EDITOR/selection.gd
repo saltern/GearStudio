@@ -7,10 +7,13 @@ signal resizers_outdated
 @onready var editor: CellEditor = owner
 
 var anim_cycle: int = 0
+var block_edits: bool = true
 
 
 func _ready() -> void:
 	editor.box_selection_updated.connect(update)
+	editor.box_display_toggled.connect(set_editable.unbind(1))
+	editor.box_editing_toggled.connect(set_editable.unbind(1))
 	hide()
 
 
@@ -49,6 +52,9 @@ func _draw() -> void:
 
 
 func _gui_input(event: InputEvent) -> void:
+	if block_edits:
+		return
+	
 	if event is InputEventMouseMotion:
 		if editor.box_selection_is_changing:
 			editor.box_selection_move(event.relative)
@@ -69,11 +75,18 @@ func update() -> void:
 	
 	show()
 	
-	if editor.box_selection_is_changing:
-		position = editor.box_selection_rect_to.position
-		size = editor.box_selection_rect_to.size
-	else:
-		position = editor.box_selection_rect.position
-		size = editor.box_selection_rect.size
+	var rect: Rect2 = editor.box_selection_get_rect()
+	
+	position = rect.position
+	size = rect.size
 
 	resizers_outdated.emit()
+
+
+func set_editable() -> void:
+	block_edits = (not editor.box_display) or (not editor.box_editing)
+	
+	if block_edits:
+		hide()
+	elif editor.box_selection.size() > 0:
+		update()

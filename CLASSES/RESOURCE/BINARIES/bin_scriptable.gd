@@ -144,6 +144,14 @@ func get_cell(index: int) -> BinCell:
 	return cells.cells[index]
 
 
+func get_cell_sprite(cell_index: int) -> BinSprite:
+	return get_sprite(get_cell(cell_index).sprite_index)
+
+
+func get_cell_sprite_direct(cell: BinCell) -> BinSprite:
+	return get_sprite(cell.sprite_index)
+
+
 func get_sprite_count() -> int:
 	return sprites.sprites.size()
 

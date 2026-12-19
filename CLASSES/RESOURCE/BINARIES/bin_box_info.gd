@@ -5,6 +5,7 @@ const ADDRESS_TYPE: int = 0x08
 const REGION_GRID_SIZE: int = 8
 
 enum Type {
+	UNKNOWN = -1,
 	HITBOX_ALT,
 	HITBOX,
 	HURTBOX,

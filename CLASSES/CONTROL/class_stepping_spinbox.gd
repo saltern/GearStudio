@@ -1,7 +1,7 @@
 class_name SteppingSpinBox extends SpinBox
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	focus_mode = Control.FOCUS_CLICK
 	alignment = HORIZONTAL_ALIGNMENT_RIGHT
 

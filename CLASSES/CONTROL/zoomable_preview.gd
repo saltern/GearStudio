@@ -10,7 +10,7 @@ var accum: Vector2
 var has_mouse: bool = false
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	set_focus_mode(Control.FOCUS_CLICK)
 	mouse_entered.connect(on_mouse_entered)
 	mouse_exited.connect(on_mouse_exited)

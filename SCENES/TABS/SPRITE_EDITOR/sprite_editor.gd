@@ -197,7 +197,7 @@ func paste_sprite(paste_mode: PasteMode, redirect: bool = true) -> void:
 			undo_redo.add_undo_property(sprite_block, "sprites", sprite_block.sprites)
 			
 			if redirect:
-				redirect_cells(sprite_index - 1, sprite_index, 1)
+				redirect_cells(sprite_index, sprite_index, 1)
 			
 			undo_redo.add_do_method(force_sprite.bind(sprite_index))
 			undo_redo.add_do_method(sprite_range_changed.emit)
@@ -221,7 +221,7 @@ func paste_sprite(paste_mode: PasteMode, redirect: bool = true) -> void:
 			undo_redo.add_undo_property(sprite_block, "sprites", sprite_block.sprites)
 			
 			if redirect:
-				redirect_cells(sprite_index, sprite_index + 1, 1)
+				redirect_cells(sprite_index + 1, sprite_index + 1, 1)
 			
 			undo_redo.add_do_method(force_sprite.bind(sprite_index + 1))
 			undo_redo.add_do_method(sprite_range_changed.emit)

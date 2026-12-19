@@ -38,8 +38,10 @@
 [ext_resource type="Script" uid="uid://6rjfvan853y4" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/copy.gd" id="20_jhuur"]
 [ext_resource type="Script" uid="uid://cr0gqt4c8f4iw" path="res://SCENES/TABS/CELL_EDITOR/BOXES/TOOLBAR/delete.gd" id="21_pwipv"]
 [ext_resource type="Script" uid="uid://dsiyehll2wkgi" path="res://SCENES/TABS/CELL_EDITOR/preview.gd" id="32_f0pfa"]
+[ext_resource type="Script" uid="uid://bl8phmbyrqbke" path="res://SCENES/TABS/CELL_EDITOR/sprite_region_preview.gd" id="38_5ol3w"]
 [ext_resource type="Script" uid="uid://b0jiirf1vpi5y" path="res://SCENES/TABS/CELL_EDITOR/selection.gd" id="40_cxeet"]
 [ext_resource type="Texture2D" uid="uid://bvsr403g04j8j" path="res://GRAPHICS/RESIZER.PNG" id="40_f0pfa"]
+[ext_resource type="Script" uid="uid://wck166mhc0cj" path="res://SCENES/TABS/CELL_EDITOR/box_wip_display.gd" id="40_p56wi"]
 [ext_resource type="Texture2D" uid="uid://dgrhubi2cjv0h" path="res://GRAPHICS/ANTS.PNG" id="41_5ol3w"]
 [ext_resource type="Script" uid="uid://d0deravnbt7mf" path="res://SCENES/TABS/CELL_EDITOR/BOXES/editable_box_resizer.gd" id="41_cxeet"]
 
@@ -586,10 +588,14 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_b3e5k")
 metadata/_edit_lock_ = true
 
-[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=321732180 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=321732180 node_paths=PackedStringArray("reference", "box_preview", "transform")]
+z_index = 12
+z_as_relative = false
 clip_contents = true
 layout_mode = 2
 script = ExtResource("32_f0pfa")
+reference = NodePath("transform/reference_point")
+box_preview = NodePath("transform/box_preview")
 transform = NodePath("transform")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 metadata/_edit_lock_ = true
@@ -599,6 +605,8 @@ material = SubResource("CanvasItemMaterial_t31e7")
 position = Vector2(471, 335)
 script = ExtResource("4_6vujs")
 metadata/_custom_type_script = "uid://bv55m7m2123u6"
+
+[node name="reference_point" type="Marker2D" parent="editor/content/preview/borders/clipper/transform" unique_id=1879996347]
 
 [node name="background_a" type="ColorRect" parent="editor/content/preview/borders/clipper/transform" unique_id=185297871]
 texture_filter = 1
@@ -668,6 +676,14 @@ stretch_mode = 2
 script = ExtResource("9_2vn26")
 metadata/_custom_type_script = "uid://b1sa2xlb1v8w3"
 
+[node name="region_preview" type="CanvasGroup" parent="editor/content/preview/borders/clipper/transform" unique_id=1027365774]
+modulate = Color(1, 1, 1, 0.78431374)
+
+[node name="texture" type="TextureRect" parent="editor/content/preview/borders/clipper/transform/region_preview" unique_id=218136568]
+material = SubResource("ShaderMaterial_nch0p")
+mouse_filter = 2
+script = ExtResource("38_5ol3w")
+
 [node name="box_parent" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=278507988]
 layout_mode = 3
 anchors_preset = 8
@@ -677,6 +693,14 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="box_preview" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1739970676]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("40_p56wi")
 
 [node name="selection" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1387148841]
 texture_repeat = 2

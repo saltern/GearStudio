@@ -223,7 +223,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "From sprite"
 
-[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=370055920 node_paths=PackedStringArray("batch_tool", "limiter_max")]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/from" unique_id=2135001324 node_paths=PackedStringArray("batch_tool", "limiter_max")]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("9_qq2li")
@@ -239,7 +239,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "To sprite"
 
-[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=1974024536 node_paths=PackedStringArray("batch_tool", "limiter_min")]
+[node name="value" type="SpinBox" parent="editor/menu/batch/margin/content/controls/scroll/categories/range/content/to" unique_id=1921370322 node_paths=PackedStringArray("batch_tool", "limiter_min")]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("9_qq2li")
@@ -412,8 +412,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
 script = ExtResource("2_hsdhq")
-limiter_min = NodePath("../../../../controls/scroll/categories/range/content/from/value")
-limiter_max = NodePath("../../../../controls/scroll/categories/range/content/to/value")
+limiter_min = NodePath("")
+limiter_max = NodePath("")
 metadata/_custom_type_script = "uid://ojsjmxp21twu"
 
 [node name="palette" type="HBoxContainer" parent="editor/menu/batch/margin/content/preview/content" unique_id=2127990584]
@@ -438,11 +438,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_gv0qh")
 
-[node name="clipper" type="PanelContainer" parent="editor/menu/batch/margin/content/preview/borders" unique_id=618799873 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="editor/menu/batch/margin/content/preview/borders" unique_id=618799873]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-transform = NodePath("")
 
 [node name="transform" type="Node2D" parent="editor/menu/batch/margin/content/preview/borders/clipper" unique_id=1972477316]
 position = Vector2(471, 337)
@@ -999,11 +998,10 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_j87ms")
 metadata/_edit_lock_ = true
 
-[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=1983692362 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=1983692362]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("21_27fn0")
-transform = NodePath("")
 metadata/_edit_lock_ = true
 
 [node name="transform" type="Node2D" parent="editor/content/preview/borders/clipper" unique_id=1722023837]

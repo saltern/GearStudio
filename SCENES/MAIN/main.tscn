@@ -1681,11 +1681,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_1uhqi")
 
-[node name="clipper" type="PanelContainer" parent="sprite_import_dialog/margin/content/preview/borders" unique_id=1768876140 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="sprite_import_dialog/margin/content/preview/borders" unique_id=1768876140]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 
 [node name="transform" type="Node2D" parent="sprite_import_dialog/margin/content/preview/borders/clipper" unique_id=1111354121]
@@ -2132,11 +2131,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_o0cuk")
 
-[node name="clipper" type="PanelContainer" parent="sprite_export_dialog/margin/content/preview/borders" unique_id=847067165 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="sprite_export_dialog/margin/content/preview/borders" unique_id=847067165]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
@@ -2343,11 +2341,10 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_c1c4h")
 
-[node name="clipper" type="PanelContainer" parent="sprite_delete_dialog/margin/content/preview/borders" unique_id=1502774282 node_paths=PackedStringArray("transform")]
+[node name="clipper" type="PanelContainer" parent="sprite_delete_dialog/margin/content/preview/borders" unique_id=1502774282]
 clip_contents = true
 layout_mode = 2
 script = ExtResource("49_er45i")
-transform = NodePath("")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 
 [node name="transform" type="Node2D" parent="sprite_delete_dialog/margin/content/preview/borders/clipper" unique_id=1610888492]

@@ -15,4 +15,5 @@ func on_value_changed(new_value: float) -> void:
 
 
 func on_cell_forced(cell_index: int) -> void:
+	get_line_edit().release_focus()
 	set_value_no_signal(cell_index)
