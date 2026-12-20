@@ -588,14 +588,13 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_b3e5k")
 metadata/_edit_lock_ = true
 
-[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=321732180 node_paths=PackedStringArray("reference", "box_preview", "transform")]
+[node name="clipper" type="PanelContainer" parent="editor/content/preview/borders" unique_id=321732180 node_paths=PackedStringArray("reference", "transform")]
 z_index = 12
 z_as_relative = false
 clip_contents = true
 layout_mode = 2
 script = ExtResource("32_f0pfa")
 reference = NodePath("transform/reference_point")
-box_preview = NodePath("transform/box_preview")
 transform = NodePath("transform")
 metadata/_custom_type_script = "uid://bwaqqkmcb37ld"
 metadata/_edit_lock_ = true
@@ -694,13 +693,14 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="box_preview" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1739970676]
+[node name="box_preview" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1739970676 node_paths=PackedStringArray("preview")]
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 script = ExtResource("40_p56wi")
+preview = NodePath("../..")
 
 [node name="selection" type="Control" parent="editor/content/preview/borders/clipper/transform" unique_id=1387148841]
 texture_repeat = 2

@@ -1,18 +1,26 @@
 extends Control
 
-var point_a: Vector2
-var point_b: Vector2
+@export var preview: CellEditorPreview
+
+
+func _ready() -> void:
+	preview.drawing_started.connect(on_drawing_started)
+	preview.drawing_ended.connect(on_drawing_ended)
+
+
+func _process(_delta: float) -> void:
+	queue_redraw()
 
 
 func _draw() -> void:
 	var from: Vector2 = Vector2(
-		min(point_a.x, point_b.x),
-		min(point_a.y, point_b.y),
+		min(preview.point_a.x, preview.point_b.x),
+		min(preview.point_a.y, preview.point_b.y),
 	)
 	
 	var to: Vector2 = Vector2(
-		max(point_a.x, point_b.x),
-		max(point_a.y, point_b.y),
+		max(preview.point_a.x, preview.point_b.x),
+		max(preview.point_a.y, preview.point_b.y),
 	)
 	
 	var t: int = Settings.box_thickness
@@ -31,3 +39,13 @@ func _draw() -> void:
 	
 	# Right
 	draw_rect(Rect2(size.x - t, 0, t, size.y), Color.WHITE)
+
+
+func on_drawing_started() -> void:
+	set_process(true)
+	show()
+
+
+func on_drawing_ended() -> void:
+	set_process(false)
+	hide()

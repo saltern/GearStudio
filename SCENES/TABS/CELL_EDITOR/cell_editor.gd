@@ -141,7 +141,7 @@ func cell_load(index: int) -> void:
 	cell_index = index
 	this_cell = object.get_cell(cell_index)
 	box_load()
-	box_selection.clear() # Bad?
+	box_deselect_all() # Bad?
 	notify_cell_changed(cell_index, this_cell)
 
 
@@ -149,6 +149,10 @@ func cell_ensure_selected(index: int) -> void:
 	cell_forced.emit(index)
 	if cell_index != index:
 		cell_load(index)
+
+
+func cell_set_box_array(cell: BinCell, array: Array[BinBoxInfo]) -> void:
+	cell.boxes = array.duplicate()
 
 
 func sprite_set_index(index: int) -> void:
@@ -213,6 +217,30 @@ func box_load() -> void:
 		
 		box_nodes.append(new_box)
 		box_parent.add_child(new_box)
+
+
+func box_add(new_box: BinBoxInfo) -> void:
+	var action_text: String = tr("ACTION_CELL_EDIT_BOX_NEW").format({
+		"index": cell_index
+	})
+	
+	var cell: BinCell = this_cell
+	var old_array: Array[BinBoxInfo] = cell.boxes.duplicate()
+	var new_array: Array[BinBoxInfo] = cell.boxes.duplicate()
+	
+	new_array.append(new_box)
+	
+	undo_redo.create_action(action_text)
+	
+	undo_redo.add_do_method(cell_ensure_selected.bind(cell_index))
+	undo_redo.add_do_method(cell_set_box_array.bind(cell, new_array))
+	undo_redo.add_do_method(box_load)
+	
+	undo_redo.add_undo_method(cell_ensure_selected.bind(cell_index))
+	undo_redo.add_undo_method(cell_set_box_array.bind(cell, old_array))
+	undo_redo.add_undo_method(box_load)
+	
+	undo_redo.commit_action()
 
 
 func box_select(index: int, additive: bool = false) -> void:
